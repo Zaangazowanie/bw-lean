@@ -29,10 +29,9 @@ CORE = os.path.join(ROOT, '.lake/packages/LawLean')
 CORE_REV = next(p['rev'] for p in json.load(open(os.path.join(ROOT, 'lake-manifest.json')))['packages'] if p['name'] == 'LawLean')
 CORE_REPO = 'https://github.com/Zaangazowanie/law-lean-core'
 THMS = []
-for dirpath, _, fs in list(os.walk(ROOT)) + list(os.walk(os.path.join(CORE, 'LawLean'))):
-    in_core = dirpath.startswith(CORE)
-    if not in_core and ('.lake' in dirpath or 'site' in dirpath):
-        continue
+walks = [(d, f, False) for d, _, f in os.walk(ROOT) if '.lake' not in d and 'site' not in d]
+walks += [(d, f, True) for d, _, f in os.walk(os.path.join(CORE, 'LawLean'))]
+for dirpath, fs, in_core in walks:
     for f in fs:
         if not f.endswith('.lean') or f in ('Audit.lean', 'Export.lean'):
             continue
