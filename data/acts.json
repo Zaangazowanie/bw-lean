@@ -1,0 +1,509 @@
+{
+ "note": "Every change to the Constitution of Botswana that we know of, from the amending Acts and instruments in sources/acts/ (e-Laws Bulletin) and the publisher's notes. 'spans' locate the words an Act wrote in TODAY's text (kind: section = whole provision; subsection = from the (n) line containing `at` up to the next top-level (n) line; line = the paragraph containing `at`; words = every occurrence of `at`, anywhere). 'unplaced' lists provisions the Act changed whose exact words we have not placed in today's text (or which were changed again since). 'asThenNumbered' lists provisions by the Act's own numbering where today's equivalent is not confirmed. Section numbers in Chapters IV-IX were shifted between 1973 and 1983.",
+ "eras": [
+  {
+   "id": "e1966",
+   "label": "1966 text",
+   "color": "bone"
+  },
+  {
+   "id": "e1969",
+   "label": "1969–73, first amendments"
+  },
+  {
+   "id": "e1980",
+   "label": "1978–99"
+  },
+  {
+   "id": "e2002",
+   "label": "2002–06, the courts and Ntlo ya Dikgosi"
+  },
+  {
+   "id": "e2016",
+   "label": "2016–24"
+  },
+  {
+   "id": "erev",
+   "label": "publisher's revision"
+  }
+ ],
+ "acts": [
+  {
+   "id": "act-1969-30",
+   "era": "e1969",
+   "title": "Constitution (Amendment and Supplementary Provisions) Act, 1969",
+   "no": "Act 30 of 1969",
+   "day": 19690818,
+   "summary": "The first amendment, passed by two-thirds three months after the first vote, as the Deputy Speaker certified. It adds aircraft safety to the grounds for detention, protects mining and mineral royalty laws from the property clause, allows trade unions to be registered, and lets customary law apply to members of a particular tribe. The Director of Audit becomes the Auditor-General.",
+   "spans": [
+    {
+     "sec": "s5",
+     "kind": "line",
+     "at": "safety of aircraft in flight"
+    },
+    {
+     "sec": "s8",
+     "kind": "line",
+     "at": "(iii) in order to secure the development or utilisation of the mineral resources of Botswana"
+    },
+    {
+     "sec": "s13",
+     "kind": "line",
+     "at": "for the registration of trade unions"
+    },
+    {
+     "sec": "s15",
+     "kind": "line",
+     "at": "of customary law with respect to any matter"
+    },
+    {
+     "kind": "words",
+     "at": "Auditor-General"
+    }
+   ],
+   "unplaced": [
+    "s8",
+    "s20-29"
+   ],
+   "asThenNumbered": [
+    "110",
+    "111",
+    "114",
+    "118",
+    "124",
+    "127"
+   ],
+   "source": "sources/acts/1969_Act30.pdf"
+  },
+  {
+   "id": "act-1969-43",
+   "era": "e1969",
+   "title": "Constitution (Second Amendment) Act, 1969",
+   "no": "Act 43 of 1969",
+   "day": 19690822,
+   "summary": "Lets the law restrict the political freedoms of local government employees and teachers, as it already could for public officers. Rewrites how Parliamentary candidates declare which Presidential candidate they support, and how the President hands his functions to the Vice-President when absent or ill.",
+   "spans": [
+    {
+     "kind": "words",
+     "at": "employees of Local Government bodies, or teachers"
+    },
+    {
+     "sec": "s32",
+     "kind": "subsection",
+     "at": "(3) The following provisions shall then apply"
+    },
+    {
+     "sec": "s36",
+     "kind": "subsection",
+     "at": "(1) Whenever the President is absent from Botswana"
+    }
+   ],
+   "source": "sources/acts/1969_Act43.pdf"
+  },
+  {
+   "id": "act-1970-25",
+   "era": "e1969",
+   "title": "Constitution (Amendment) Act, 1970",
+   "no": "Act 25 of 1970",
+   "day": 19700710,
+   "summary": "Moves the power to hire, discipline and dismiss most public servants from the Public Service Commission to whoever an Act of Parliament names, with appeals to the Commission and then the President. Adds the census as a ground for entering property.",
+   "spans": [
+    {
+     "sec": "s9",
+     "kind": "words",
+     "at": "for the purpose of any census"
+    },
+    {
+     "sec": "s110",
+     "kind": "section"
+    },
+    {
+     "sec": "s111",
+     "kind": "section"
+    }
+   ],
+   "unplaced": [
+    "s112",
+    "s20-29"
+   ],
+   "asThenNumbered": [
+    "110",
+    "113"
+   ],
+   "source": "sources/acts/1970_Act25.pdf"
+  },
+  {
+   "id": "act-1972-28",
+   "era": "e1969",
+   "title": "Constitution of Botswana (Amendment) Act, 1972",
+   "no": "Act 28 of 1972",
+   "day": 19721030,
+   "dateNote": "Assented 30 Oct 1972; no commencement date was set, and the 1973 Act repealed it.",
+   "summary": "Would have raised the Assembly to 32 Elected Members and made the President an ex-officio member. It never came into force: Act 24 of 1973 replaced it.",
+   "spans": [],
+   "noEffect": true,
+   "source": "sources/acts/1972_Act28.pdf"
+  },
+  {
+   "id": "act-1973-24",
+   "era": "e1969",
+   "title": "Constitution (Amendment) Act, 1973",
+   "no": "Act 24 of 1973",
+   "day": 19731130,
+   "dateNote": "The Act's header gives 30 Nov 1973; its s 4 says it takes effect on the next dissolution of Parliament.",
+   "summary": "Makes the President an ex-officio member of the Assembly, with 32 Elected and 4 Specially Elected Members, and the Attorney-General as a member. Rewrites when the President leaves office. Then numbered ss 59 and 35, today ss 58 and 34.",
+   "spans": [
+    {
+     "sec": "s58",
+     "kind": "subsection",
+     "at": "(1) The President shall be ex-officio a member of the National Assembly"
+    },
+    {
+     "sec": "s58",
+     "kind": "subsection",
+     "at": "(3) If a person who is not a member of the National Assembly is elected to the office of Speaker"
+    }
+   ],
+   "unplaced": [
+    "s34"
+   ],
+   "source": "sources/acts/1973_Act24.pdf"
+  },
+  {
+   "id": "act-1978-28",
+   "era": "e1980",
+   "title": "Act 28 of 1978",
+   "no": "Act 28 of 1978",
+   "day": 19800301,
+   "dateNote": "Commenced 1 March 1980 (S.I. 25 of 1980). Its text is not on e-Laws.",
+   "summary": "Listed by e-Laws as amending the Constitution, but its text is not online and no section cites it. Sections were renumbered between 1973 and 1983, and this is the only amending Act in that window.",
+   "spans": [],
+   "unknown": true,
+   "source": "sources/acts/1980_SI25.pdf"
+  },
+  {
+   "id": "act-1982-32",
+   "era": "e1980",
+   "title": "Constitution (Amendment) Act, 1982",
+   "no": "Act 32 of 1982",
+   "day": 19821231,
+   "summary": "Repeals Chapter III. Citizenship leaves the Constitution and is governed by the Citizenship Act; everyone who was a citizen stays one.",
+   "spans": [
+    {
+     "sec": "s20-29",
+     "kind": "section"
+    }
+   ],
+   "repeals": [
+    "s20-29"
+   ],
+   "source": "sources/acts/1982_Act32.pdf"
+  },
+  {
+   "id": "act-1983-1",
+   "era": "e1980",
+   "title": "Constitution (Amendment) Act, 1983",
+   "no": "Act 1 of 1983",
+   "day": 19830304,
+   "summary": "Elected Members of the Assembly: 32 to 34.",
+   "spans": [],
+   "unplaced": [
+    "s58"
+   ],
+   "source": "sources/acts/1983_Act1.pdf"
+  },
+  {
+   "id": "act-1987-22",
+   "era": "e1980",
+   "title": "Constitution (Amendment) Act, 1987",
+   "no": "Act 22 of 1987",
+   "day": 19870101,
+   "dateNote": "1987; the Act is not on e-Laws, so the day is not known. Placed at the start of the year.",
+   "summary": "Only a citizen by birth or descent may be President or Vice-President (s 33(2)). Known from the publisher's notes; the Act itself is not online.",
+   "spans": [
+    {
+     "sec": "s33",
+     "kind": "subsection",
+     "at": "(2) Notwithstanding any other law to the contrary"
+    }
+   ],
+   "source": null
+  },
+  {
+   "id": "act-1992-27",
+   "era": "e1980",
+   "title": "Constitution (Amendment) Act, 1992",
+   "no": "Act 27 of 1992",
+   "day": 19921009,
+   "summary": "Elected Members of the Assembly: 34 to 40.",
+   "spans": [],
+   "unplaced": [
+    "s58"
+   ],
+   "source": "sources/acts/1992_Act27.pdf"
+  },
+  {
+   "id": "act-1997-16",
+   "era": "e1980",
+   "title": "Constitution (Amendment) Act, 1997",
+   "no": "Act 16 of 1997",
+   "day": 19970829,
+   "summary": "Presidents may serve ten years in all. When the office falls vacant the Vice-President becomes President at once, and the Elected Members must endorse the Vice-President's appointment. The age of qualification for the Assembly drops to 18.",
+   "spans": [
+    {
+     "sec": "s34",
+     "kind": "section"
+    },
+    {
+     "sec": "s35",
+     "kind": "subsection",
+     "at": "(1) Whenever the President dies, resigns or ceases to hold office"
+    },
+    {
+     "sec": "s39",
+     "kind": "subsection",
+     "at": "(1) There shall be a Vice-President who shall be appointed by the President"
+    },
+    {
+     "sec": "s61",
+     "kind": "line",
+     "at": "attained the age of 18 years"
+    }
+   ],
+   "source": "sources/acts/1997_Act16.pdf"
+  },
+  {
+   "id": "act-1997-18",
+   "era": "e1980",
+   "title": "Constitution (Amendment) Act, 1997 (No. 2)",
+   "no": "Act 18 of 1997",
+   "day": 19971017,
+   "summary": "Creates the Independent Electoral Commission (s 65A), gives it a Secretary, and changes the franchise.",
+   "spans": [
+    {
+     "sec": "s65A",
+     "kind": "section"
+    }
+   ],
+   "inserts": [
+    "s65A"
+   ],
+   "unplaced": [
+    "s66",
+    "s67"
+   ],
+   "source": "sources/acts/1997_Act18.pdf"
+  },
+  {
+   "id": "act-1999-1",
+   "era": "e1980",
+   "title": "Constitution (Amendment) Act, 1999",
+   "no": "Act 1 of 1999",
+   "day": 19990312,
+   "summary": "The Assembly's quorum becomes one third of its Members instead of nine.",
+   "spans": [
+    {
+     "sec": "s73",
+     "kind": "words",
+     "at": "one third"
+    }
+   ],
+   "source": "sources/acts/1999_Act1.pdf"
+  },
+  {
+   "id": "act-2002-2",
+   "era": "e2002",
+   "title": "Constitution (Amendment) (No. 2) Act",
+   "no": "Act 2 of 2002",
+   "day": 20020222,
+   "summary": "Follows the referendum of 3 November 2001. Puisne judges become judges of the High Court, judges retire at 70, and law teachers become eligible for the bench.",
+   "spans": [],
+   "unplaced": [
+    "s95",
+    "s96",
+    "s97",
+    "s99",
+    "s100",
+    "s101",
+    "s103",
+    "s127"
+   ],
+   "source": "sources/acts/2002_Act2.pdf"
+  },
+  {
+   "id": "act-2002-12",
+   "era": "e2002",
+   "title": "Constitution (Amendment) Act, 2002",
+   "no": "Act 12 of 2002",
+   "day": 20020712,
+   "summary": "Elected Members of the Assembly: 40 to 57.",
+   "spans": [],
+   "unplaced": [
+    "s58"
+   ],
+   "source": "sources/acts/2002_Act12.pdf"
+  },
+  {
+   "id": "act-2005-9a",
+   "era": "e2002",
+   "title": "Constitution (Amendment) Act, 2005 (first part)",
+   "no": "Act 9 of 2005, part 1",
+   "day": 20051001,
+   "dateNote": "Commenced in two parts: these sections on 1 Oct 2005 (S.I. 51 of 2005).",
+   "summary": "Creates a Director of Public Prosecutions (s 51A) separate from the Attorney-General (s 51 rewritten), adds sex to the grounds of discrimination the Constitution forbids, and makes the text gender-neutral: every 'he', 'his' and 'him' becomes 'he or she', 'his or her', 'him or her'.",
+   "spans": [
+    {
+     "sec": "s51",
+     "kind": "section"
+    },
+    {
+     "sec": "s51A",
+     "kind": "section"
+    },
+    {
+     "kind": "words",
+     "at": "he or she"
+    },
+    {
+     "kind": "words",
+     "at": "his or her"
+    },
+    {
+     "kind": "words",
+     "at": "him or her"
+    }
+   ],
+   "inserts": [
+    "s51A"
+   ],
+   "unplaced": [
+    "s15",
+    "s35",
+    "s58",
+    "s74",
+    "s94",
+    "s112",
+    "s113",
+    "s116",
+    "s119",
+    "s122",
+    "s127"
+   ],
+   "source": "sources/acts/2005_Act9.pdf"
+  },
+  {
+   "id": "act-2005-9b",
+   "era": "e2002",
+   "title": "Constitution (Amendment) Act, 2005 (second part)",
+   "no": "Act 9 of 2005, part 2",
+   "day": 20061201,
+   "dateNote": "The rest of the Act, on 1 Dec 2006 (S.I. 91 of 2006).",
+   "summary": "The House of Chiefs becomes Ntlo ya Dikgosi. It is rebuilt with 33 to 35 Members: the Dikgosi of twelve areas, five appointed by the President, and up to twenty selected by regional electoral colleges in the regions of a new Second Schedule.",
+   "spans": [
+    {
+     "sec": "s77",
+     "kind": "section"
+    },
+    {
+     "sec": "s78",
+     "kind": "section"
+    },
+    {
+     "sec": "s79",
+     "kind": "section"
+    },
+    {
+     "sec": "s82",
+     "kind": "section"
+    },
+    {
+     "sec": "sch-second",
+     "kind": "section"
+    },
+    {
+     "kind": "words",
+     "at": "Ntlo ya Dikgosi"
+    }
+   ],
+   "unplaced": [
+    "s14",
+    "s83",
+    "s88",
+    "s127"
+   ],
+   "source": "sources/acts/2006_SI91.pdf"
+  },
+  {
+   "id": "act-2016-5",
+   "era": "e2016",
+   "title": "Constitution (Amendment) Act, 2016",
+   "no": "Act 5 of 2016",
+   "day": 20161026,
+   "dateNote": "Commenced 26 Oct 2016 (S.I. 115 of 2016).",
+   "summary": "Specially Elected Members of the Assembly: four to six.",
+   "spans": [
+    {
+     "sec": "s58",
+     "kind": "words",
+     "at": "six Specially Elected Members"
+    }
+   ],
+   "unplaced": [
+    "sch-first"
+   ],
+   "source": "sources/acts/2016_Act5.pdf"
+  },
+  {
+   "id": "si-2018-57",
+   "era": "e2016",
+   "title": "Rectification of the Laws (Constitution of Botswana) Order, 2018",
+   "no": "S.I. 57 of 2018",
+   "day": 20180504,
+   "summary": "The Law Revision Commissioner deletes the words '(1) or' from s 35(3), an error left behind when s 35(1) was rewritten in 1997.",
+   "spans": [],
+   "unplaced": [
+    "s35"
+   ],
+   "source": "sources/acts/2018_SI57.pdf"
+  },
+  {
+   "id": "act-2021-1",
+   "era": "e2016",
+   "title": "Constitution (Amendment) Act, 2021",
+   "no": "Act 1 of 2021",
+   "day": 20210205,
+   "summary": "An Elected Member who leaves their party, or an independent who joins one, loses the seat. Words replayed exactly by Lean.",
+   "exact": true,
+   "source": "sources/acts/2021_Act1.pdf"
+  },
+  {
+   "id": "act-2022-29",
+   "era": "e2016",
+   "title": "Constitution (Amendment) Act, 2022",
+   "no": "Act 29 of 2022",
+   "day": 20240905,
+   "dateNote": "Assented 9 Sept 2022; commenced 5 Sept 2024 (S.I. 93 of 2024).",
+   "summary": "Elected Members of the Assembly: 57 to 61. Words replayed exactly by Lean.",
+   "exact": true,
+   "source": "sources/acts/2022_Act29.pdf"
+  },
+  {
+   "id": "rev-2026",
+   "era": "erev",
+   "title": "e-Laws consolidation",
+   "no": "publisher's revision",
+   "day": 20261019,
+   "summary": "The Attorney General's Chambers republishes the text with 245 small changes that no Act made: dashes, quotation marks, '-ize' to '-ise', Cap. numbers added, one typo fixed and one introduced. Lean replays each one.",
+   "exact": true,
+   "source": "sources/elaws-2026-12-11.html"
+  }
+ ],
+ "pending": [
+  {
+   "id": "bill-2025-14",
+   "title": "Constitution (Amendment) Bill No. 14 of 2025",
+   "day": 20260330,
+   "summary": "Would create a Constitutional Court. It passed its final Assembly vote on 30 March 2026. Because it changes Chapter VI, it needs a referendum before assent; none had been called by 11 December 2026."
+  }
+ ]
+}

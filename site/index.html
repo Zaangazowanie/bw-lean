@@ -1,58 +1,39 @@
-<h1 class="rise">Molaotheo wa Botswana<span class="tn">The Constitution of Botswana, formalised in Lean 4</span></h1>
-<p class="lede rise d1">Every section of the Constitution, every change to its words since May 2019, and the rules for amending it, emergencies,
-presidential succession and the composition of Parliament and Ntlo ya Dikgosi, written in the Lean proof assistant and checked by machine.</p>
-<div class="disclaimer rise d2">This is a formal model of the text, <b>not legal advice</b>. Lean checks structure and consistency; it does not interpret the law.
-Where the text is ambiguous, we show the ambiguity and do not resolve it.</div>
-
-<div class="numbers rise d2">
-  <div><b>{provisions}</b><span>provisions: sections 1–127 and both Schedules</span></div>
-  <div><b>{theorems}</b><span>statements checked by Lean</span></div>
-  <div><b>{edits}</b><span>dated edits replayed byte for byte, 2019 → today</span></div>
-  <div><b>{mutants}</b><span>spoiled histories, every one rejected</span></div>
-  <div><b>{references}</b><span>cross-references, all resolving</span></div>
-  <div><b>{leanLines}</b><span>lines of Lean, including {coreLines} in the shared core</span></div>
-</div>
-
-<div class="cols">
-<div>
-<h2>What Lean has checked</h2>
-<p><b>The words.</b> For each of the 122 provisions, the text published on 26 May 2019, plus each dated change, gives exactly the text the
-Attorney General's Chambers prints today. Each change must find the exact words it removes at the exact place it claims. Pick any section and
-move the date to see the text as it stood: the 61 Elected Members of s 58 date from 5 September 2024, and the rule that crossing the floor vacates a seat (s 68) from 5 February 2021.</p>
-<p><b>The rules.</b> Section 89 sorts the Constitution into three tiers. Lean proves:</p>
-<ul>
-<li>25 provisions need a referendum to change, 55 need two-thirds of all Members, and 42 can be changed by an ordinary Act;</li>
-<li>the whole Bill of Rights is in the two-thirds tier, with no referendum;</li>
-<li>s 89 entrenches itself;</li>
-<li>every constitutional Bill must first go to Ntlo ya Dikgosi for 30 days.</li>
-</ul>
-<p>Only ss 5 and 15 can be departed from in an emergency. A declaration of emergency lapses within 21 days unless the Assembly approves it. And Ntlo ya Dikgosi always has 33 to 35 Members, whatever Ghanzi and Kgalagadi choose.</p>
-</div>
-<div>
-<h2>What it found</h2>
-<p>Formalising a text forces every word to be accounted for. Doing so turned up:</p>
-<ul>
-<li><b>An open question in s 89.</b> Do "sections 47 to 51 inclusive" and "63 to 66 inclusive" cover ss 51A and 65A, which were inserted later? The answer decides whether the Director of Public Prosecutions and the Independent Electoral Commission are entrenched.</li>
-<li><b>A tension in s 35.</b> Since 1997, (1) makes the Vice-President President at once, but (4) still requires the Assembly to elect a President within seven days.</li>
-<li><b>The two-thirds threshold is 45 or 46.</b> By s 94 it is counted without the person presiding, so it is 45 votes if the Speaker is a Member and 46 if not.</li>
-<li><b>Gaps in the consolidation's notes.</b> 8 of the 19 amending Acts it lists are never cited against a section. There are also publisher slips in s 68(5) and s 103.</li>
-<li><b>A pending Bill.</b> The 2025 Constitutional Court Bill passed the Assembly, but it changes Chapter VI, so it cannot become law without a referendum.</li>
-</ul>
-<p><a href="findings.html">All findings, with the theorems behind them →</a></p>
-</div>
-</div>
-
-<h2>How to use it</h2>
-<div class="cols">
-<div><p><a href="constitution/">Browse the Constitution</a> chapter by chapter. Each section page has its text as at any date, its amendment history,
-what it takes to change it, the Lean definition and the theorems about it. <a href="search.html">Search</a> every word.</p></div>
-<div><p><a href="verify.html">Check it yourself</a>: clone the repository, run <code>lake build</code>, and the whole Constitution is checked on your machine in a few minutes.
-No Mathlib, so no large download. Code is MIT; source on <a href="{REPO}">GitHub</a>.</p></div>
-</div>
-
-<h2>Why Lean</h2>
-<p>In December 2026 Kuber Mehta formalised the Constitution of India in Lean (<a href="https://github.com/Kuberwastaken/leanvidhan">Leanvidhan</a>).
-bw-lean takes his central idea and implements it independently. A text is stored as one large number, so Lean's kernel can check every edit by exact arithmetic.
-The core (<a href="https://github.com/Zaangazowanie/law-lean-core">law-lean-core</a>) is shared with <a href="https://rsalean.michaelponcana.com">rsa-lean</a>, the same project for South Africa, so each further
-country or statute starts from a working, checked base.</p>
-<p class="notes">Last built {BUILT}.</p>
+<section class="stage">
+  <div class="stage-head">
+    <h1>The Constitution of Botswana, in Lean</h1>
+    <p class="sub">Every word of Molaotheo wa Botswana, and the Act that wrote it.</p>
+  </div>
+  <div class="viz">
+    <div class="canvas-wrap" id="cw">
+      <canvas id="text-canvas" aria-label="Every paragraph of the Constitution drawn as a line, coloured by the Act that wrote it"></canvas>
+      <div class="tip" id="tip" hidden></div>
+    </div>
+    <div class="timeline">
+      <svg id="tl" role="slider" tabindex="0" aria-label="Date" aria-valuemin="1966" aria-valuemax="2026"></svg>
+    </div>
+    <div class="transport">
+      <button class="play" id="play" type="button" aria-label="Play">
+        <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path id="play-icon" d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg>
+      </button>
+      <div class="when"><span class="date" id="date">11 December 2026</span><span class="count" id="count"></span></div>
+      <p class="caption" id="caption"></p>
+    </div>
+    <ul class="legend" id="legend"></ul>
+  </div>
+  <aside class="pane" id="pane" aria-live="polite"></aside>
+</section>
+<template id="intro">
+  <p class="kicker">Molaotheo wa Botswana</p>
+  <h2>A formal model of the text</h2>
+  <p>Each line in the picture is one paragraph of the Constitution as printed today, drawn to scale and coloured by the Act that wrote it.
+  Press play to watch sixty years of amendments arrive, or pick any line to read it.</p>
+  <p>Lean, a proof checker, holds every word. It checks that the 2019 text plus each dated change gives today's text exactly, that every cross-reference lands, and {theorems} statements about how the Constitution can be changed, suspended and carried on.</p>
+  <dl class="facts">
+    <div><dt>{provisions}</dt><dd>provisions</dd></div>
+    <div><dt>{theorems}</dt><dd>statements checked</dd></div>
+    <div><dt>{edits}</dt><dd>changes replayed byte for byte since 2019</dd></div>
+    <div><dt>{mutants}</dt><dd>spoiled histories, all rejected</dd></div>
+  </dl>
+  <p class="quiet">Colours before 2019 come from the amending Acts themselves, matched to today's wording; words they changed that we have not yet placed are listed against each Act. <a href="findings.html">What formalising it found</a> · <a href="verify.html">check it yourself</a>.</p>
+  <p class="quiet">Not legal advice. The Government Gazette is the authoritative text.</p>
+</template>

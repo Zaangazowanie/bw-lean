@@ -1,10 +1,12 @@
 {
  "stats": {
-  "leanFiles": 24,
-  "leanLines": 3533,
-  "handWrittenLines": 1068,
-  "theorems": 108,
+  "leanFiles": 28,
+  "leanLines": 3807,
+  "handWrittenLines": 1337,
+  "theorems": 111,
   "provisions": 122,
+  "coreLines": 691,
+  "coreTheorems": 18,
   "operativeSections": 118,
   "edits": 250,
   "editsByActs": 5,
@@ -386,64 +388,76 @@
    "extension_capped"
   ],
   [
-   "LawCore/History.lean",
-   "Op.run_splice"
-  ],
-  [
-   "LawCore/History.lean",
-   "sameText_eq"
-  ],
-  [
-   "LawCore/History.lean",
-   "ok_sound"
-  ],
-  [
-   "LawCore/History.lean",
-   "asAt_settled"
-  ],
-  [
-   "LawCore/History.lean",
-   "asAt_untouched"
-  ],
-  [
-   "LawCore/Majority.lean",
-   "Fraction.needed_met"
-  ],
-  [
-   "LawCore/Majority.lean",
-   "Fraction.needed_least"
-  ],
-  [
-   "LawCore/Majority.lean",
-   "Fraction.met_mono"
-  ],
-  [
-   "LawCore/Text.lean",
-   "dec_enc"
-  ],
-  [
-   "LawCore/Text.lean",
+   "LawLean/Bytes.lean",
    "dec_append"
   ],
   [
-   "LawCore/Text.lean",
+   "LawLean/Bytes.lean",
    "dec_add_mul"
   ],
   [
-   "LawCore/Text.lean",
+   "LawLean/Bytes.lean",
    "dec_mod"
   ],
   [
-   "LawCore/Text.lean",
-   "slice_bytes"
+   "LawLean/Bytes.lean",
+   "slice_digits"
   ],
   [
-   "LawCore/Text.lean",
+   "LawLean/Bytes.lean",
+   "has_digits"
+  ],
+  [
+   "LawLean/Bytes.lean",
+   "splice_digits"
+  ],
+  [
+   "LawLean/Code.lean",
+   "resolves_iff"
+  ],
+  [
+   "LawLean/Code.lean",
+   "allOk_resolves"
+  ],
+  [
+   "LawLean/History.lean",
+   "replaysTo_sound"
+  ],
+  [
+   "LawLean/Majority.lean",
+   "needed_met"
+  ],
+  [
+   "LawLean/Majority.lean",
+   "needed_least"
+  ],
+  [
+   "LawLean/Text.lean",
+   "same_eq"
+  ],
+  [
+   "LawLean/Text.lean",
    "has_sound"
   ],
   [
-   "LawCore/Text.lean",
-   "splice_bytes"
+   "LawLean/Versioned.lean",
+   "DOp.run_splice"
+  ],
+  [
+   "LawLean/Versioned.lean",
+   "sameOpt_eq"
+  ],
+  [
+   "LawLean/Versioned.lean",
+   "ok_sound"
+  ],
+  [
+   "LawLean/Versioned.lean",
+   "asAt_settled"
+  ],
+  [
+   "LawLean/Versioned.lean",
+   "asAt_untouched"
   ]
  ]
 }
