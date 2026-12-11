@@ -74,18 +74,27 @@ theorem sameText_eq {a b : Option Text} (h : sameText a b = true) : a = b := by
   cases a; cases b
   simp_all
 
-/-- A section, article, schedule paragraph or other numbered provision. -/
+/-- A provision's key: its number and a letter suffix (0 = none, 1 = A, 2 = B, …), so "51A" is
+`⟨51, 1⟩`. Schedules and other unnumbered parts take numbers from 900 up, chosen per country.
+Numbers, not strings, because the kernel compares numbers natively. -/
+structure Key where
+  n : Nat
+  suf : Nat := 0
+  deriving Repr, DecidableEq, Inhabited, BEq
+
+/-- A section, article, schedule or other numbered provision. -/
 structure Provision where
-  /-- Stable id, e.g. "s89" or "sch1.p3". -/
-  id : String
+  id : Key
+  /-- How the provision is cited, e.g. "89" or "51A" or "First Schedule". -/
+  label : String
   heading : String
   /-- Chapter or Part, e.g. "II". -/
   part : String
   adopted : Option Text
   edits : List Edit
   today : Option Text
-  /-- Ids of provisions this one refers to (in today's text). -/
-  refs : List String := []
+  /-- Provisions this one refers to (in today's text). -/
+  refs : List Key := []
 
 namespace Provision
 
@@ -126,17 +135,17 @@ end Provision
 
 /-! ## Cross-references -/
 
-def resolves (ps : List Provision) (d : Day) (target : String) : Bool :=
-  ps.any (fun q => q.id == target && q.inForce d)
+def resolves (ps : List Provision) (d : Day) (target : Key) : Bool :=
+  ps.any (fun q => decide (q.id = target) && q.inForce d)
 
 /-- Every reference in every provision in force on day `d` lands on a provision in force that day. -/
 def allRefsResolve (ps : List Provision) (d : Day) : Bool :=
   ps.all (fun p => !p.inForce d || p.refs.all (resolves ps d))
 
-/-- Ids are unique. -/
-def idsUnique : List String → Bool
+/-- Keys are unique. -/
+def keysUnique : List Key → Bool
   | [] => true
-  | x :: xs => !xs.contains x && idsUnique xs
+  | x :: xs => !(xs.any (fun y => decide (x = y))) && keysUnique xs
 
 /-! ## Mutation testing
 

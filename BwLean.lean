@@ -1,2 +1,6 @@
 import LawCore
-example : (t!"Botswana").toString = "Botswana" := by decide +kernel
+import BwLean.Index
+import BwLean.Amendment
+import BwLean.Rights
+import BwLean.Executive
+import BwLean.Parliament
