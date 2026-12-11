@@ -10,7 +10,7 @@ def tierName : Tier → String
 def keyStr (k : Key) : String := s!"{k.n}:{k.suf}"
 
 #eval do
-  let rows := constitution.map fun p =>
+  let rows := constitution.map fun (p : Provision) =>
     s!"\"{keyStr p.id}\": \{\"ok\": {p.ok}, \"tier\": \"{tierName (tierS .literal p.id)}\", \"tierInclusive\": \"{tierName (tierS .inclusive p.id)}\", \"derogable\": {derogable ⟨true, true⟩ p.id}, \"refsResolve\": {p.refs.all (resolves constitution 20261211)}}"
   let (k, n) := killed constitution
   IO.println ("{\"provisions\": {" ++ ", ".intercalate rows ++ s!"}, \"mutantsKilled\": {k}, \"mutants\": {n}}")
