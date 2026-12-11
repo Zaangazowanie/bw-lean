@@ -157,6 +157,7 @@ def build():
     viz = json.load(open(os.path.join(ROOT, 'site/data/viz.json')))
     vprov = {v['id']: v for v in viz['provisions']}
     def fmt_day(d): return f'{d % 100} {["January","February","March","April","May","June","July","August","September","October","November","December"][d // 100 % 100 - 1]} {d // 10000}'
+    sums = json.load(open(os.path.join(ROOT, 'data/summaries.json'), encoding='utf-8'))
     # ---- sections ----
     for i, p in enumerate(cons):
         f, line, name = lean_def_line(p)
@@ -181,6 +182,7 @@ def build():
         body = f'''<div class="crumbs"><a href="./">Constitution</a> · Chapter {E(p["chapter"])}{" · " + E(p["chapterTitle"]) if p["chapter"] != "Schedules" else ""}</div>
 <div class="secgrid"><article>
 <div class="sechead"><div class="num">{"Section " + E(p["num"]) if not p["id"].startswith("sch") else E(p["num"])}</div><h1>{E(p["heading"])}</h1></div>
+<p class="summary">{E(sums[p["id"]]["summary"])}</p><p class="notes sumnote">Our summary, which leaves out detail. Lean checks the text below, not this summary.</p>
 <div class="asat"><label>Text as at <input type="date" id="asat" min="2019-05-26" max="{datetime.date.today().isoformat()}" value="{datetime.date.today().isoformat()}"></label>
 <button type="button" data-d="2019-05-26">26 May 2019</button><button type="button" id="today">today</button>
 <label><input type="checkbox" id="marks"> mark changes</label><span class="msg" id="asatmsg"></span></div>
@@ -246,7 +248,46 @@ Proofs use only Lean's three standard axioms: no <code>sorry</code>, no <code>na
 <p class="notes" id="count"></p><ul class="hits" id="hits"></ul><script src="search.js"></script>'''
     write('search.html', page('Search · bw-lean', body, cur='search.html'))
 
-    write('findings.html', page('Findings · bw-lean', open(os.path.join(ROOT, 'site/findings.html'), encoding='utf-8').read(), cur='findings.html'))
+    # ---- findings: one source (site/findings.html), also fed to the front page ----
+    fsrc = open(os.path.join(ROOT, 'site/findings.html'), encoding='utf-8').read()
+    thm_names = {t['name']: t for t in THMS}
+    by_id = {p['id']: p for p in cons}
+    def short_label(p): return p['num'] if p['id'].startswith('sch') else 's ' + p['num']
+    FINDINGS = []
+    def add_links(m):
+        fid, anchor, secs, inner = m.group(1), m.group(2), m.group(3).split(), m.group(4)
+        for sid in secs + [anchor]:
+            assert sid in by_id, (fid, sid)
+        kind = re.search(r'<p class="kind">(.*?)</p>', inner).group(1)
+        title = re.search(r'<h3>(.*?)</h3>', inner).group(1)
+        body = re.sub(r'<p class="kind">.*?</p><h3>.*?</h3>\s*', '', inner, count=1, flags=re.S).strip()
+        names = [n for n in dict.fromkeys(re.findall(r'<code>(\w+)</code>', inner)) if n in thm_names]
+        FINDINGS.append({'id': fid, 'kind': kind, 'title': re.sub('<[^>]+>', '', title), 'body': body, 'anchor': anchor, 'sections': secs,
+                         'thms': [{'name': n, 'url': thm_names[n]['url']} for n in names]})
+        links = ' '.join(f'<a href="constitution/{by_id[x]["slug"]}.html">{E(short_label(by_id[x]))}</a>' for x in secs)
+        return (f'<div class="finding" id="{fid}">{inner}<p class="fsecs"><span>Sections</span> {links} · '
+                f'<a href="./#{fid}">show on the picture</a></p></div>')
+    fpage = re.sub(r'<div class="finding" id="([\w-]+)" data-anchor="([\w-]+)" data-sections="([^"]+)">(.*?)</div>(?=\s*(?:<div class="finding"|<h2>))',
+                   add_links, fsrc, flags=re.S)
+    assert len(FINDINGS) == fsrc.count('class="finding"'), 'a finding lost its data-anchor/data-sections'
+    write('findings.html', page('Findings · bw-lean', fpage, cur='findings.html'))
+
+    # ---- per-provision facts for the front page: summaries, tiers, theorems, links, findings ----
+    sums = json.load(open(os.path.join(ROOT, 'data/summaries.json'), encoding='utf-8'))
+    missing = [p['id'] for p in cons if p['id'] not in sums]
+    assert not missing, f'no summary for {missing}'
+    info = {}
+    for p in cons:
+        info[p['id']] = {'short': sums[p['id']]['short'], 'summary': sums[p['id']]['summary'],
+                         'tier': p['tier'], 'tierInclusive': p['tierInclusive'], 'derogable': p['derogable'],
+                         'thms': [{'name': t['name'], 'doc': t['doc'][:280], 'url': t['url']} for t in thms_for(p)],
+                         'refs': [r for r in p['refs'] if r in by_id],
+                         'refBy': [c['id'] for c in cons if p['id'] in c['refs']],
+                         'edits': len(p['edits']),
+                         'findings': [f['id'] for f in FINDINGS if p['id'] in f['sections']]}
+    write('data/info.json', json.dumps({'provisions': info, 'findings': FINDINGS,
+                                        'tiers': {k: {'label': tier_label(k), 'tip': tier_tip(k)} for k in ('referendum', 'twoThirds', 'ordinary')}},
+                                       ensure_ascii=False))
     write('verify.html', page('Verify it yourself · bw-lean', open(os.path.join(ROOT, 'site/verify.html'), encoding='utf-8').read().replace('{REPO}', REPO).replace('{BUILT}', built).replace('{COMMIT}', COMMIT[:10]), cur='verify.html'))
     landing = open(os.path.join(ROOT, 'site/index.html'), encoding='utf-8').read()
     for k, v in st.items():

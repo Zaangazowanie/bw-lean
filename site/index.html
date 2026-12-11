@@ -6,8 +6,10 @@
   <div class="viz">
     <div class="canvas-wrap" id="cw">
       <canvas id="text-canvas" aria-label="Every paragraph of the Constitution drawn as a line, coloured by the Act that wrote it"></canvas>
+      <div class="marks" id="marks"></div>
       <div class="tip" id="tip" hidden></div>
     </div>
+    <div class="dock">
     <div class="timeline">
       <svg id="tl" role="slider" tabindex="0" aria-label="Date" aria-valuemin="1966" aria-valuemax="2026"></svg>
     </div>
@@ -19,6 +21,7 @@
       <p class="caption" id="caption"></p>
     </div>
     <ul class="legend" id="legend"></ul>
+    </div>
   </div>
   <aside class="pane" id="pane" aria-live="polite"></aside>
 </section>
@@ -26,7 +29,7 @@
   <p class="kicker">Molaotheo wa Botswana</p>
   <h2>A formal model of the text</h2>
   <p>Each line in the picture is one paragraph of the Constitution as printed today, drawn to scale and coloured by the Act that wrote it.
-  Press play to watch sixty years of amendments arrive, or pick any line to read it.</p>
+  Press play to watch sixty years of amendments arrive. Hover a line to see what the section does; click it to open the section. The numbered marks on the right are what formalising it found.</p>
   <p>Lean, a proof checker, holds every word. It checks that the 2019 text plus each dated change gives today's text exactly, that every cross-reference lands, and {theorems} statements about how the Constitution can be changed, suspended and carried on.</p>
   <dl class="facts">
     <div><dt>{provisions}</dt><dd>provisions</dd></div>

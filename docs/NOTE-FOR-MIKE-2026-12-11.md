@@ -6,8 +6,8 @@ Repo (public, MIT): https://github.com/Zaangazowanie/bw-lean
 ## Numbers, counted the way Kuber counts them
 | | bw-lean | Leanvidhan (India), for scale |
 |---|---|---|
-| Lines of Lean | 3,807 (including 691 in the core shared with South Africa; most of the rest generated from the official text) | 16,261 |
-| Statements checked | 111 theorems (93 for Botswana, 18 in the shared core) | 415 |
+| Lines of Lean | 3,828 (including 691 in the core shared with South Africa; most of the rest generated from the official text) | 16,261 |
+| Statements checked | 118 theorems (100 for Botswana, 18 in the shared core) | 415 |
 | Errors found by mutation testing | 1,250 of 1,250 spoiled histories rejected (0 survive) | 2,955 of 2,974 |
 | Text covered | 122 provisions (ss 1–127, both Schedules), 250 dated edits since 26 May 2019, 112 cross-references | 106 amendments since 1949 |
 

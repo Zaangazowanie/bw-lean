@@ -1,29 +1,29 @@
 <h1>Findings<span class="tn">What formalising the text turned up</span></h1>
 <p class="lede">Each finding below rests on a Lean theorem. Lean establishes what the text says. What a court would make of it is a question for lawyers, and nothing here is legal advice.</p>
 
-<div class="finding"><p class="kind">open question</p><h3>Are ss 51A and 65A entrenched?</h3>
+<div class="finding" id="entrenched" data-anchor="s51A" data-sections="s51A s65A s89"><p class="kind">open question</p><h3>Are ss 51A and 65A entrenched?</h3>
 <p>Section 89(3) entrenches "sections 47 to 51 inclusive" and "63 to 66 inclusive". Both lists were written in 1966. Section 65A (the Independent Electoral Commission) was inserted in 1997, and s 51A (the Director of Public Prosecutions) in 2005.</p>
 <p>On a literal reading neither is in its list, so an ordinary Act could change them. If lettered sections count as falling inside the range, 51A needs two-thirds of all Members and 65A also needs a referendum.</p>
 <p>Lean proves the two readings disagree on <b>exactly these two sections</b> and nowhere else: <code>readings_differ_exactly</code>. Every count on this site uses the literal reading and states the other.</p></div>
 
-<div class="finding"><p class="kind">drafting tension</p><h3>Section 35 sets two duties for one event</h3>
+<div class="finding" id="s35-duties" data-anchor="s35" data-sections="s35"><p class="kind">drafting tension</p><h3>Section 35 sets two duties for one event</h3>
 <p>Act 16 of 1997 rewrote s 35(1): when the President dies, resigns or leaves office, the Vice-President "shall assume office as President". But s 35(4) was left in place. It says that "if the office of President becomes vacant, the National Assembly shall … meet on the seventh day … and shall elect a person to the office".</p>
 <p>Read literally, both duties arise. <code>s35_both_duties</code> shows this, and the two quotations are checked as <code>s35_vp_assumes</code> and <code>s35_assembly_elects</code>. One way to reconcile them is that the Vice-President's assumption means the office never "becomes vacant". The text does not say so.</p></div>
 
-<div class="finding"><p class="kind">arithmetic</p><h3>The two-thirds threshold is 45 or 46 votes, depending on the Speaker</h3>
+<div class="finding" id="two-thirds" data-anchor="s94" data-sections="s94 s58 s89"><p class="kind">arithmetic</p><h3>The two-thirds threshold is 45 or 46 votes, depending on the Speaker</h3>
 <p>The Assembly has the President, 61 Elected Members and 6 Specially Elected Members (s 58), plus the Speaker if elected from outside. Section 94 says two-thirds of the Members is counted "excluding the person presiding".</p>
 <p>So a constitutional amendment needs <b>46</b> votes when the Speaker comes from outside the Assembly and <b>45</b> when the Speaker is a Member (<code>two_thirds_threshold</code>). The 2024 Constitution (Amendment) Bill was reported to have had 37 votes, which is short on either count (<code>bill_2024_short</code>).</p></div>
 
-<div class="finding"><p class="kind">structure</p><h3>The Bill of Rights needs two-thirds but no referendum</h3>
+<div class="finding" id="bill-of-rights" data-anchor="s3" data-sections="s3 s4 s5 s6 s7 s8 s9 s10 s11 s12 s13 s14 s15 s16 s17 s18 s19 s77 s78 s79 s80 s81 s82 s83 s84 s85 s88 s89"><p class="kind">structure</p><h3>The Bill of Rights needs two-thirds but no referendum</h3>
 <p>All 17 sections of Chapter II need two votes three months apart and two-thirds of all Members, but <b>none</b> needs a referendum (<code>bill_of_rights_two_thirds_no_referendum</code>).</p>
 <p>The referendum tier is narrower. It covers Parliament's existence and composition, the electoral machinery, the legislative process, s 89 itself and the whole judicature (<code>s89_entrenches_itself</code>, <code>judicature_referendum</code>).</p>
 <p>The rules on Ntlo ya Dikgosi split. Composition (ss 77–79) and functions (s 85) need two-thirds. Its tenure, procedure and vacancy rules (ss 80–84) can be changed by an ordinary Act (<code>ntlo_tiers</code>). The rule that sends Bills to it (s 88) is in the referendum tier.</p></div>
 
-<div class="finding"><p class="kind">structure</p><h3>Emergency powers reach only two rights</h3>
+<div class="finding" id="emergency" data-anchor="s16" data-sections="s5 s15 s16 s17"><p class="kind">structure</p><h3>Emergency powers reach only two rights</h3>
 <p>Section 16 lets a law depart from the Bill of Rights in war or a declared emergency, but only from s 5 (personal liberty) and s 15 (discrimination). The other 15 sections of Chapter II cannot be suspended under it (<code>only_5_and_15</code>, <code>fifteen_never_derogable</code>). These include life, freedom from inhuman treatment, protection of the law and freedom of expression.</p>
 <p>A declaration of emergency lapses within 7 days if Parliament is sitting, or 21 days if not, unless approved by a majority of <i>all</i> voting members (<code>unapproved_lapses</code>).</p></div>
 
-<div class="finding"><p class="kind">source quality</p><h3>The consolidation's amendment notes have gaps</h3>
+<div class="finding" id="uncited-acts" data-anchor="s34" data-sections="s34 s58"><p class="kind">source quality</p><h3>The consolidation's amendment notes have gaps</h3>
 <p>The e-Laws page lists 19 amending Acts. Eight of them are never cited against any section, so a reader cannot tell from the page which sections those Acts changed (<code>uncited_exactly</code>):</p>
 <ul>
 <li>Act 24 of 1973, which replaced s 35;</li>
@@ -31,7 +31,7 @@
 <li>Act 28 of 1978, which is not on e-Laws at all.</li>
 </ul></div>
 
-<div class="finding"><p class="kind">source quality</p><h3>Publisher slips, recorded and not corrected</h3>
+<div class="finding" id="publisher-slips" data-anchor="s103" data-sections="s103 s68 s85"><p class="kind">source quality</p><h3>Publisher slips, recorded and not corrected</h3>
 <ul>
 <li>Section 103 on e-Laws reads "term of office for two years:&gt;" with a stray character (<code>s103_stray_gt_today</code>). The 2019 text had "intergrity" in the same section, which e-Laws has since corrected (<code>s103_intergrity_2019</code>).</li>
 <li>Section 68(5) prints "subsection 1(d)" where Act 1 of 2021 reads "subsection (1) (d)" (<code>s68_5_prints_1d</code>).</li>
@@ -39,14 +39,25 @@
 <li>Between 2019 and 2026 the publisher changed the text in 245 places without any Act: dashes, quotation marks, "-ize" to "-ise", added Cap. numbers. Lean holds each change as a dated "publisher revision", separate from the 5 changes made by Acts of Parliament (<code>edit_count</code>).</li>
 </ul></div>
 
-<div class="finding"><p class="kind">current events</p><h3>The Constitutional Court Bill needs a referendum</h3>
+<div class="finding" id="text-slips" data-anchor="s96" data-sections="s96 s116 s34 s8 s69 s14 s74 s83"><p class="kind">source quality</p><h3>Slips in the official text itself</h3>
+<p>Writing each section into Lean means reading every word. These slips are in the text as published, and Lean holds each one as a dated quotation:</p>
+<ul>
+<li>Section 96(6) lets acting High Court judges be appointed beyond the retirement age "prescribed for the purposes of <b>section 88</b>". Section 88 is about introducing Bills; the judges' retirement age is in s 97. The 2019 text read the same (<code>s96_age_points_to_s88_2019</code>, <code>s96_age_points_to_s88_today</code>).</li>
+<li>Section 116(3) names the "Director of Prosecutions". The office in s 51A is the Director of <i>Public</i> Prosecutions (<code>s116_director_of_prosecutions</code>).</li>
+<li>Section 34(1) counts the President's ten years from "the commencement of this Act", words carried over from the amending Act (<code>s34_this_act</code>).</li>
+<li>Section 8(3) gained the citation "(30 of 1969)" mid-sentence in the e-Laws revision. The 2019 text did not have it (<code>s8_law_30_of_1969_absent_2019</code>, <code>s8_law_30_of_1969_today</code>).</li>
+<li>Section 69(3)(b) reads "the circumstances and manner in which the conditions upon which any such application may be made", which does not parse (<code>s69_garbled_3b</code>).</li>
+<li>Sections 14(3)(c), 74(2) and 83(e) are printed as "…" with no note saying they were repealed.</li>
+</ul></div>
+
+<div class="finding" id="concourt-bill" data-anchor="s95" data-sections="s95 s96 s97 s98 s99 s100 s101 s102 s103 s104 s105 s106"><p class="kind">current events</p><h3>The Constitutional Court Bill needs a referendum</h3>
 <p>The Constitution (Amendment) Bill No. 14 of 2025 would create a Constitutional Court. It passed its final Assembly vote on 30 March 2026. It alters Chapter VI, so whatever the vote, it cannot go for assent until a majority of electors voting approve it (<code>concourt_bill_needs_referendum</code>). As at 11 December 2026 no referendum writ had been published.</p></div>
 
-<div class="finding"><p class="kind">verified</p><h3>The rules on Ntlo ya Dikgosi's size are consistent</h3>
+<div class="finding" id="ntlo-size" data-anchor="s77" data-sections="s77 s78 sch-second"><p class="kind">verified</p><h3>The rules on Ntlo ya Dikgosi's size are consistent</h3>
 <p>Section 77 requires 33 to 35 Members. Section 78(5) lets Ghanzi and Kgalagadi each choose one area Member or two regional Members. The Second Schedule lists 20 regions.</p>
 <p>Lean checks every combination of those choices. The house is always 33, 34 or 35, area Members always 10 to 12, and regional Members never more than 20 (<code>ntlo_within_33_35</code>, <code>ntlo_sizes</code>).</p></div>
 
-<div class="finding"><p class="kind">history</p><h3>The sections were renumbered between 1973 and 1983</h3>
+<div class="finding" id="renumbered" data-anchor="s58" data-sections="s58 s34 s32 s36 s110 s111 s112"><p class="kind">history</p><h3>The sections were renumbered between 1973 and 1983</h3>
 <p>The amending Acts of 1969–73 use different section numbers from today.</p>
 <ul>
 <li>Act 24 of 1973 replaces "section 59" with the composition of the Assembly, which is s 58 today.</li>

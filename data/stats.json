@@ -1,9 +1,9 @@
 {
  "stats": {
   "leanFiles": 28,
-  "leanLines": 3807,
+  "leanLines": 3828,
   "handWrittenLines": 1337,
-  "theorems": 111,
+  "theorems": 118,
   "provisions": 122,
   "coreLines": 691,
   "coreTheorems": 18,
@@ -134,6 +134,34 @@
   [
    "BwLean/Cites.lean",
    "s103_stray_gt_today"
+  ],
+  [
+   "BwLean/Cites.lean",
+   "s96_age_points_to_s88_2019"
+  ],
+  [
+   "BwLean/Cites.lean",
+   "s96_age_points_to_s88_today"
+  ],
+  [
+   "BwLean/Cites.lean",
+   "s116_director_of_prosecutions"
+  ],
+  [
+   "BwLean/Cites.lean",
+   "s34_this_act"
+  ],
+  [
+   "BwLean/Cites.lean",
+   "s8_law_30_of_1969_absent_2019"
+  ],
+  [
+   "BwLean/Cites.lean",
+   "s8_law_30_of_1969_today"
+  ],
+  [
+   "BwLean/Cites.lean",
+   "s69_garbled_3b"
   ],
   [
    "BwLean/Cites.lean",

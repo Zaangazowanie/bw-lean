@@ -1,0 +1,490 @@
+{
+ "s1": {
+  "short": "Declares Botswana a sovereign republic",
+  "summary": "Botswana is a sovereign Republic."
+ },
+ "s2": {
+  "short": "The Public Seal is whatever device an Act of Parliament prescribes",
+  "summary": "The Public Seal of the Republic is the device prescribed by or under an Act of Parliament."
+ },
+ "s3": {
+  "short": "Lists the fundamental rights Chapter II protects, subject to others' rights and public interest",
+  "summary": "Every person in Botswana, whatever their race, place of origin, political opinions, colour, creed or sex, is entitled to life, liberty, security, protection of the law, freedom of conscience, expression, assembly and association, privacy of home and property, and protection from taking of property without compensation. These rights are subject to respect for others' rights and the public interest, and Chapter II protects them within the limits it sets out."
+ },
+ "s4": {
+  "short": "No intentional killing except a court sentence, with listed exceptions for reasonable force",
+  "summary": "No one may be intentionally deprived of life except in carrying out a court sentence for an offence of which they were convicted. A death is not a breach if it results from lawful, reasonably justifiable force used to defend people or property, make a lawful arrest or stop an escape, suppress a riot, insurrection or mutiny, or prevent a crime, or from a lawful act of war."
+ },
+ "s5": {
+  "short": "Liberty may be taken only in listed lawful cases; arrested people have safeguards",
+  "summary": "Personal liberty may be taken only as authorised by law in 11 listed cases, such as court sentences or orders, reasonable suspicion of a crime, the welfare of under-18s, infectious disease and immigration control. Anyone arrested must be told why in a language they understand. Suspects must be brought promptly before a court and released, with or without conditions, if not tried within a reasonable time. Unlawful detention entitles the person to compensation."
+ },
+ "s6": {
+  "short": "Bans slavery, servitude and forced labour, defining what forced labour excludes",
+  "summary": "No one may be held in slavery or servitude or required to do forced labour. Forced labour does not include work ordered by a court, reasonable hygiene or upkeep work while lawfully detained, duties of disciplined forces or legally required alternative service for conscientious objectors, reasonably justifiable work during an emergency or calamity, or reasonable normal communal or civic obligations."
+ },
+ "s7": {
+  "short": "Bans torture and inhuman or degrading punishment, saving pre-independence lawful punishments",
+  "summary": "No one may be subjected to torture or to inhuman or degrading punishment or other treatment. A law does not breach this section to the extent that it authorises a kind of punishment that was lawful in the country immediately before the Constitution came into operation."
+ },
+ "s8": {
+  "short": "Property may be compulsorily taken only for public purposes, with prompt adequate compensation",
+  "summary": "Property may be compulsorily taken only when necessary or expedient for listed public purposes or mineral development, and a law provides prompt, adequate compensation and access to the High Court. Compensation may be sent abroad, free of deductions, within a reasonable time, subject to court attachment and reasonable restrictions. For minerals, adequate royalties count as compensation, and listed exceptions cover taxes, penalties, contracts, judgments, dangerous property, estates, insolvency, trusts and enemy property."
+ },
+ "s9": {
+  "short": "Protects against searches and entry without consent, subject to listed lawful exceptions",
+  "summary": "No one may have their person or property searched, or their premises entered, without their consent. A law may permit this where reasonably required for listed public interests (including minerals and census), to protect others' rights, for official inspections for tax or for work on public property, or to enforce civil court orders, unless shown not to be reasonably justifiable in a democratic society."
+ },
+ "s10": {
+  "short": "Guarantees fair trial rights in criminal cases and fair, public civil hearings",
+  "summary": "A person charged with a crime gets a fair, timely hearing by an independent, impartial court, is presumed innocent, and has rights to details of the charge, time to prepare, a lawyer at own expense, witnesses and a free interpreter. Offences cannot be retroactive and, except contempt and customary-law offences, must be in written law. No one is retried after a pardon, or after acquittal or conviction save on appeal or review, or forced to testify. Hearings must be fair and public, with listed exceptions."
+ },
+ "s11": {
+  "short": "Protects freedom of conscience and religion, including religious schools and oaths",
+  "summary": "No one may be hindered in freedom of thought and religion, including changing religion and practising or spreading it. Religious communities may run schools at their own expense. No pupil may be required to join another religion's instruction or ceremonies without consent (a guardian's for minors), and no one may be compelled to take an oath against their belief. Laws reasonably required for public interests or others' rights may limit this, unless shown not reasonably justifiable in a democratic society."
+ },
+ "s12": {
+  "short": "Protects freedom of expression and correspondence, subject to listed lawful limits",
+  "summary": "No one may be hindered in holding opinions, receiving and communicating ideas and information, or in their correspondence. A law may limit this where reasonably required for public interests, protecting reputations, rights and privacy in legal proceedings, keeping confidences, protecting the courts, regulating schools or the technical running of telecoms and broadcasting, or may restrict public officers, local government employees and teachers, unless shown not reasonably justifiable in a democratic society."
+ },
+ "s13": {
+  "short": "Protects freedom of assembly and association, including trade unions, with listed limits",
+  "summary": "No one may be hindered in assembling freely or associating with others, including forming or joining trade unions. A law may limit this for public interests, to protect others' rights, to restrict public officers, local government employees and teachers, or to register trade unions on reasonable conditions, such as minimum membership or refusal where a registered union already sufficiently represents the interests, unless shown not reasonably justifiable in a democratic society."
+ },
+ "s14": {
+  "short": "Protects freedom to move, reside, enter Botswana and not be expelled",
+  "summary": "Everyone may move freely throughout Botswana, live anywhere in it, enter it and not be expelled. Lawful detention, and laws restricting movement for public interests or land use, restricting non-citizens or public officers, or removing people for trial or imprisonment abroad, are allowed. A person under an individual restriction order may ask an independent tribunal to review it, at most once every six months; its recommendations bind only if law says so."
+ },
+ "s15": {
+  "short": "Bans discriminatory laws and discriminatory treatment by public authorities, with exceptions",
+  "summary": "No law may be discriminatory, and no one acting under written law or in public office may treat a person in a discriminatory way: that is, differently wholly or mainly because of race, tribe, place of origin, political opinions, colour, creed or sex. Exceptions include public funds, non-citizens, personal law such as marriage and inheritance, customary law, reasonably justifiable measures, public service qualifications, limits allowed under sections 9 and 11 to 14, and pre-Constitution laws."
+ },
+ "s16": {
+  "short": "Allows emergency or wartime measures overriding sections 5 and 15, with detainee safeguards",
+  "summary": "During war or a section 17 emergency, laws may authorise reasonably justifiable measures that would otherwise breach sections 5 or 15. A person detained under them must get written grounds within five days, a Gazette notice within 14 days, review by an independent tribunal within one month and then at least every six months, and access to a lawyer at their own expense. Tribunal recommendations bind only if law says so."
+ },
+ "s17": {
+  "short": "President may declare a public emergency; National Assembly must approve and may extend",
+  "summary": "The President may declare a state of public emergency by Proclamation in the Gazette. It lapses after 7 days if Parliament is sitting or summoned within 7 days, otherwise after 21 days, unless approved by a majority of all voting members of the National Assembly. Approval lasts up to six months and may be extended by the same majority for up to six months at a time; the Assembly may revoke it at any time."
+ },
+ "s18": {
+  "short": "A person whose rights under sections 3 to 16 are breached may apply to the High Court",
+  "summary": "A person who claims that sections 3 to 16 have been, are being or are likely to be breached in relation to them may apply to the High Court, which may make any order needed to enforce them. A subordinate court may, and must if a party asks, refer such a question to the High Court unless it is merely frivolous or vexatious. Parliament may give the Court further powers."
+ },
+ "s19": {
+  "short": "Defines key terms for Chapter II and limits its application to disciplined forces",
+  "summary": "Defines terms for Chapter II, including court, disciplinary law, disciplined force (armed forces, police or prison service) and legal representative (an advocate or attorney). The disciplinary law of a force raised under an Act of Parliament can be challenged only under sections 4, 6 and 7; the disciplinary law of any other force lawfully present in Botswana cannot be challenged under this Chapter at all."
+ },
+ "s20-29": {
+  "short": "Repealed (Chapter III, Citizenship)",
+  "summary": "Sections 20 to 29 (Chapter III, Citizenship) were repealed."
+ },
+ "s30": {
+  "short": "Creates the office of President as Head of State",
+  "summary": "There is a President of the Republic of Botswana, who is the Head of State."
+ },
+ "s31": {
+  "short": "The Prime Minister before 30 September 1966 became the first President",
+  "summary": "The first President was the person who held the office of Prime Minister immediately before 30 September 1966. They are treated as having taken office when the Constitution came into operation."
+ },
+ "s32": {
+  "short": "How the President is elected through the general election after Parliament is dissolved",
+  "summary": "When Parliament is dissolved a President is elected. Nominations need support from at least 1,000 registered voters. Parliamentary candidates may declare, with consent, which presidential candidate they back; the one backed by elected MPs numbering more than half the Elected Member seats becomes President. If none qualifies, or that candidate dies, the new Assembly meets within 14 days and elects one under section 35(5). After election petitions, Elected Members may vote the President out of office."
+ },
+ "s33": {
+  "short": "Who can be elected President: birth or descent citizen, 30+, MP-qualified",
+  "summary": "To be elected President a person must be a citizen of Botswana by birth or descent, be at least 30 years old, and be qualified for election to the National Assembly. For this section and section 39, \"citizen by birth\" covers only those who became citizens before the Citizenship Act changed the law, and someone born abroad to a Botswana-citizen father who had to register as a citizen counts as a citizen by descent."
+ },
+ "s34": {
+  "short": "President's term limit of 10 years in total, and when the office ends",
+  "summary": "A President may hold office for no more than 10 years in total, counted from first taking office after this Act came into force. The President leaves office if anything arises that would disqualify him or her from election to the National Assembly, when the 10 years run out, or when the person elected at the next presidential election after a dissolution of Parliament takes office."
+ },
+ "s35": {
+  "short": "Filling a vacancy in the presidency, including election by the National Assembly",
+  "summary": "If the President dies, resigns or leaves office, the Vice-President becomes President. If there is no Vice-President, or the Vice-President is abroad or unable to act through infirmity (a Chief Justice's certificate is conclusive), a Minister chosen by Cabinet acts, but cannot remove the Vice-President or dissolve Parliament. Unless Parliament is dissolved, the Assembly meets on the seventh day (or earlier) to elect a President by secret ballot, needing more than half of voting Members; candidates need 10 nominators."
+ },
+ "s36": {
+  "short": "Who performs the President's functions during absence or illness",
+  "summary": "When absent or ill, the President may authorise the Vice-President, or another Minister if the Vice-President is unavailable, in writing to carry out specified functions. If the President is too infirm to authorise anyone, the Vice-President (or a Minister chosen by Cabinet) acts until the President gives notice of resuming. An acting person cannot remove the Vice-President or dissolve Parliament, and a Chief Justice's certificate of infirmity cannot be challenged in court."
+ },
+ "s37": {
+  "short": "New President must take the oaths Parliament prescribes before starting",
+  "summary": "Before starting the duties of office, a person becoming President must take and sign the oaths prescribed by Parliament."
+ },
+ "s38": {
+  "short": "Chief Justice is returning officer for presidential elections; decisions final",
+  "summary": "The Chief Justice is the returning officer for elections of the President. Any question about whether the rules for a presidential election under section 32 or 35 were followed, or whether someone was validly elected, is decided by the returning officer, and that decision cannot be challenged in any court."
+ },
+ "s39": {
+  "short": "Appointment, tenure and stand-ins for the Vice-President",
+  "summary": "The President appoints the Vice-President from Elected Members of the National Assembly who are citizens by birth or descent, and the Elected Members must endorse the appointment. The Vice-President serves until the next elected President takes office, unless removed by the President or ceasing to be a Member other than by dissolution. The President, or the Vice-President while acting as President, may appoint a Member to perform the Vice-President's functions in set circumstances."
+ },
+ "s40": {
+  "short": "President's salary, allowances, pension and gratuity",
+  "summary": "The President's salary and allowances are set by resolution of the National Assembly, paid from general revenues, and cannot be cut during the President's period of office. A former President receives a pension, or a gratuity at the end of the term, as set by resolution of the National Assembly, paid from the Consolidated Fund."
+ },
+ "s41": {
+  "short": "Immunity of a sitting President from criminal and private civil proceedings",
+  "summary": "While someone holds or performs the office of President, no criminal proceedings may be brought or continued against them for anything done officially or privately, and no civil claim may be brought or continued for anything done in a private capacity. Time in office does not count towards legal time limits for bringing such proceedings."
+ },
+ "s42": {
+  "short": "Numbers of Ministers and Assistant Ministers and who may be appointed",
+  "summary": "There may be up to six Minister offices and up to three Assistant Minister offices, or other numbers set by Parliament, established by Parliament or by the President. The President appoints them from Members of the National Assembly, but up to four may be non-Members who are qualified for election, and while Parliament is dissolved a former Member may be appointed."
+ },
+ "s43": {
+  "short": "When a Minister's or Assistant Minister's office becomes vacant",
+  "summary": "A Minister or Assistant Minister who is a Member of the National Assembly (or becomes one within four months) loses office on ceasing to be a Member other than by dissolution, or on not being a Member at the first sitting after a general election. A non-Member appointee loses office if, within four months, they do not become a Member or become ineligible to sit. Any holder also goes on removal by the President or when a new President takes office."
+ },
+ "s44": {
+  "short": "Cabinet membership and who presides at its meetings",
+  "summary": "The Cabinet consists of the President, the Vice-President and the Ministers. The President presides; in the President's absence the Vice-President presides; and if both are absent, a Minister designated by the President presides. The Cabinet may act even if there are vacancies."
+ },
+ "s45": {
+  "short": "Vice-President and Ministers must take oaths before starting their duties",
+  "summary": "The Vice-President, a Minister or an Assistant Minister may not start their duties until they have taken and signed the oath of allegiance and the oath of office prescribed by Parliament."
+ },
+ "s46": {
+  "short": "Secretary to the Cabinet runs the Cabinet Office and Cabinet business",
+  "summary": "There is a Secretary to the Cabinet, which is a public office. The Secretary runs the Cabinet Office and, following the President's instructions, arranges Cabinet business, keeps its minutes, passes on its decisions, and carries out other functions the President directs."
+ },
+ "s47": {
+  "short": "Executive power is vested in the President, acting on own judgment",
+  "summary": "The executive power of Botswana is vested in the President, who exercises it directly or through subordinate officers, subject to the Constitution. Unless otherwise provided, the President acts on his or her own judgment and does not have to follow anyone's advice. Parliament may still give functions to other persons or authorities."
+ },
+ "s48": {
+  "short": "President is Commander in Chief of the armed forces",
+  "summary": "The President has supreme command of the armed forces and is Commander in Chief. This includes deciding how the forces are used operationally and appointing, promoting and dismissing members. The President may delegate these powers in writing to a member of the armed forces, and Parliament may regulate how the powers are used."
+ },
+ "s49": {
+  "short": "Vice-President is the President's principal assistant",
+  "summary": "The Vice-President is the President's principal assistant in executive functions and, under the President's directions, is responsible for whatever government business the President assigns, including running a government department."
+ },
+ "s50": {
+  "short": "Cabinet's advisory role and responsibility; duties of Ministers and Assistant Ministers",
+  "summary": "The Cabinet advises the President on government policy and other referred matters, and is responsible to the National Assembly for executive actions. The President must, as far as practicable, consult the Cabinet, except on appointing or removing the Vice-President and Ministers, dissolving Parliament, the Prerogative of Mercy and assigning duties. Ministers handle business the President assigns, and Assistant Ministers assist as the President specifies."
+ },
+ "s51": {
+  "short": "Attorney-General: appointment, qualification, role and retirement age",
+  "summary": "The President appoints the Attorney-General, which is a public office. The holder must be qualified to be a High Court judge, is the Government's principal legal adviser, and must leave office at 60 or another age set by Parliament."
+ },
+ "s51A": {
+  "short": "Director of Public Prosecutions: appointment and independent powers to prosecute",
+  "summary": "The President appoints the Director of Public Prosecutions, a public office under the Attorney-General's administrative supervision, who must be qualified to be a High Court judge. The Director may start, take over or discontinue criminal proceedings in any court except a court martial, but cannot discontinue a convicted person's own appeal. The Director is not under anyone's direction, but must consult the Attorney-General on cases the Attorney-General considers of national importance."
+ },
+ "s52": {
+  "short": "Permanent Secretaries supervise government departments under their Minister",
+  "summary": "A Minister responsible for a government department directs and controls it, and, subject to that, the department is supervised by a Permanent Secretary, which is a public office."
+ },
+ "s53": {
+  "short": "President's power to pardon, delay, reduce or remit punishments",
+  "summary": "The President may pardon anyone convicted of an offence, freely or on lawful conditions; delay carrying out a punishment, indefinitely or for a set period; replace a punishment with a less severe one; and cancel all or part of a punishment, penalty or forfeiture owed to the Government for an offence."
+ },
+ "s54": {
+  "short": "Membership and procedure of the Advisory Committee on the Prerogative of Mercy",
+  "summary": "The Committee consists of the Vice-President or a Minister appointed by the President, the Attorney-General, and a medical practitioner appointed by the President. Appointed members serve for the period in their instrument of appointment, unless the President ends it or a ministerial member stops being a Minister. Only the President can summon it; the President presides where practicable. It may act despite vacancies and regulates its own procedure."
+ },
+ "s55": {
+  "short": "President must consult the mercy committee in every death sentence case",
+  "summary": "When someone is sentenced to death, the President must have the trial judge's written report and any other needed information considered by the Advisory Committee on the Prerogative of Mercy, and decide whether to use the section 53 powers after receiving its advice. In other cases the President may consult the Committee."
+ },
+ "s56": {
+  "short": "President may create and abolish public offices",
+  "summary": "Subject to the Constitution and any Act of Parliament, the President has the power to create and abolish offices for Botswana."
+ },
+ "s57": {
+  "short": "Parliament consists of the President and the National Assembly",
+  "summary": "The Parliament of Botswana consists of the President and the National Assembly."
+ },
+ "s58": {
+  "short": "National Assembly is the President, 61 elected and six specially elected Members",
+  "summary": "The President is an ex-officio member of the National Assembly and may speak and vote. The Assembly also has 61 Elected Members and six Specially Elected Members chosen under the First Schedule. A Speaker elected from outside the Assembly becomes an additional member."
+ },
+ "s59": {
+  "short": "Election, qualifications and removal of the Speaker",
+  "summary": "The Assembly elects the Speaker from its Members or from outside; the President, Vice-President, Ministers, Assistant Ministers and public officers are ineligible. The Speaker leaves office on losing membership (if elected from it) or under section 68, on becoming disqualified, when the Assembly first sits after a dissolution, or on removal by at least two-thirds of all Members. No business except electing a Speaker may take place while the office is vacant."
+ },
+ "s60": {
+  "short": "Election and removal of the Deputy Speaker",
+  "summary": "The Assembly elects a Deputy Speaker from its Members, excluding the President, Vice-President, Ministers and Assistant Ministers, at its first sitting after a dissolution or after a vacancy. The Deputy Speaker leaves office on ceasing to be a Member (other than by dissolution), becoming disqualified, being required by section 68 to stop acting as a Member, becoming Speaker, removal by at least two-thirds of all Members, or when the Assembly first sits after a dissolution."
+ },
+ "s61": {
+  "short": "Qualifications to be elected to the National Assembly",
+  "summary": "Subject to the disqualifications in section 62, a person may be elected to the National Assembly only if he or she is a citizen of Botswana, is at least 18, is qualified and registered as a voter for National Assembly elections, and can speak and (unless prevented by blindness or another physical cause) read English well enough to take an active part in Assembly proceedings."
+ },
+ "s62": {
+  "short": "Grounds that disqualify a person from election to the National Assembly",
+  "summary": "A person cannot be elected who has declared allegiance to a foreign state, is an undischarged bankrupt, has been declared of unsound mind, sits in Ntlo ya Dikgosi, holds a public office (subject to exceptions set by Parliament), has election duties, or is under a death sentence or a prison sentence over six months from a Commonwealth court. Parliament may bar people convicted of election offences for up to five years."
+ },
+ "s63": {
+  "short": "One constituency for each Elected Member, each returning one Member",
+  "summary": "Botswana is divided into as many constituencies as there are Elected Members of the National Assembly, and each constituency returns one Member."
+ },
+ "s64": {
+  "short": "Appointment and membership of the Delimitation Commission",
+  "summary": "The Judicial Service Commission appoints a Delimitation Commission of a Chairman and up to four members every five to 10 years (first by 1 March 1969), and also after a change in the number of seats or a national census. The Chairman must hold or have held high judicial office. Members of the Assembly, public officers and anyone active in politics within the previous five years cannot serve. The Judicial Service Commission may fill vacancies before the report is submitted."
+ },
+ "s65": {
+  "short": "Delimitation Commission's report and how constituency boundaries are set",
+  "summary": "The Delimitation Commission reports to the President on whether constituency boundaries need changing. Each constituency should have about the same number of inhabitants as the population quota (census population divided by the number of constituencies), with variation allowed for community of interest, communications, geography, population density and Tribal Territory and district boundaries. The President proclaims the boundaries, which take effect at the next dissolution. Decisions need a majority of all members and the Commission is independent."
+ },
+ "s65A": {
+  "short": "Independent Electoral Commission: membership, term, procedure and duties",
+  "summary": "The Judicial Service Commission appoints a High Court judge as Chairman, a legal practitioner, and five others recommended by the All Party Conference (or chosen by itself if the Conference cannot agree), for two successive lives of Parliament. The quorum is four, including the Chairman or the legal practitioner. The Commission runs National Assembly, local authority and referendum votes, must ensure elections are free and fair, and reports to the Minister after each election."
+ },
+ "s66": {
+  "short": "Creates the Secretary to the Independent Electoral Commission and sets qualifications and removal",
+  "summary": "The President appoints a Secretary to the Independent Electoral Commission (section 65A) who, under the Commission's direction, supervises voter registration and the conduct of National Assembly and local authority elections, and may give officers binding directions. Non-citizens, undischarged bankrupts and anyone convicted of dishonesty are barred. The Secretary retires at 65 or another age set by Act of Parliament, and can be removed only for inability or misbehaviour, on a tribunal's advice."
+ },
+ "s67": {
+  "short": "Sets who may register and vote in National Assembly elections",
+  "summary": "A citizen of Botswana (or of a country Parliament applies this section to) aged 18 or over may register as a voter if they have lived in Botswana for the last 12 months, or were born and are domiciled there, unless disqualified by law. A person registers in one constituency only. Registered voters may vote unless Parliament disqualifies them for an election offence or for being in lawful custody."
+ },
+ "s68": {
+  "short": "Lists when an Elected or Specially Elected Member's National Assembly seat becomes vacant",
+  "summary": "A seat becomes vacant on dissolution, on absence as set by the Assembly's rules, on becoming disqualified for election, or if an Elected Member resigns from the party they were elected for or an independent joins a party. A Member disqualified by insolvency, insanity, a death or prison sentence, or an election offence who can appeal stops acting but keeps the seat for 30 days, extendable in 30-day steps (beyond 150 days needs Assembly approval)."
+ },
+ "s69": {
+  "short": "Says who decides disputes over Assembly membership and the Speaker's election",
+  "summary": "The High Court decides whether a person was validly elected as an Elected Member or as Speaker, and whether such a seat or the Speakership has become vacant. The Speaker decides the same questions for Specially Elected Members. Parliament may make rules on who may apply to the High Court, on what conditions, and the Court's procedure."
+ },
+ "s70": {
+  "short": "Creates the Clerk and Assistant Clerk of the National Assembly as public offices",
+  "summary": "There is a Clerk and an Assistant Clerk of the National Assembly, both offices in the public service. The Assembly may by resolution create other offices in the Clerk's department, which are also public service offices."
+ },
+ "s71": {
+  "short": "Speaker and Members must take the oath of allegiance before acting",
+  "summary": "The Speaker, before taking up office, and every Member of the National Assembly, before taking their seat, must take and sign the oath of allegiance before the Assembly."
+ },
+ "s72": {
+  "short": "Sets who presides over sittings of the National Assembly",
+  "summary": "The Speaker presides at sittings of the National Assembly; if absent, the Deputy Speaker presides. If both are absent, the Assembly elects a Member for that sitting, who may not be the President, Vice-President, a Minister or an Assistant Minister."
+ },
+ "s73": {
+  "short": "Assembly must adjourn if fewer than one third of Members are present",
+  "summary": "If a Member objects that fewer than one third of the Members are present (not counting the person presiding), and after the interval set in the rules of procedure the person presiding confirms this, they must adjourn the Assembly."
+ },
+ "s74": {
+  "short": "Assembly decides by simple majority; the presiding officer has no vote",
+  "summary": "Unless the Constitution says otherwise, questions in the National Assembly are decided by a majority of Members present and voting. The person presiding has neither an ordinary nor a casting vote, and a tied vote means the motion is lost. Subsection (2) is blank in the current text."
+ },
+ "s75": {
+  "short": "Penalty for sitting or voting in the Assembly when not entitled",
+  "summary": "A person who sits or votes in the National Assembly knowing, or having reasonable grounds to know, they are not entitled to do so is liable to a penalty of up to P50 (or another sum set by Parliament) for each day. The Attorney-General recovers it by action in the High Court."
+ },
+ "s76": {
+  "short": "Assembly regulates its own procedure and may act despite vacancies",
+  "summary": "Subject to the Constitution, the National Assembly regulates its own procedure. It may act even with vacancies in its membership, and its proceedings are not invalid because someone not entitled to be present or take part did so."
+ },
+ "s77": {
+  "short": "Establishes the Ntlo ya Dikgosi with 33 to 35 Members and its make-up",
+  "summary": "The Ntlo ya Dikgosi has between 33 and 35 Members: one person performing the functions of Kgosi for each of 12 listed areas, five appointed by the President, and up to 20 selected for regions under section 78(4)(c). Because of the option in section 78(5), the area Members may number fewer than 12 but not fewer than 10."
+ },
+ "s78": {
+  "short": "Sets how area and regional Members of the Ntlo ya Dikgosi are chosen",
+  "summary": "Area Members are designated by each area's established norms, except in Ghanzi, Chobe, Kgalagadi and North East, where those performing Kgosi functions select one of their own. Regional Members come from 20 regions in the Second Schedule, each chosen by a Regional Electoral College of paid Dikgosana up to and including a Kgosi. Ghanzi and Kgalagadi may each choose one area Member or two regional Members, not both."
+ },
+ "s79": {
+  "short": "Sets qualifications and disqualifications for Members of the Ntlo ya Dikgosi",
+  "summary": "Presidential appointees must be citizens aged at least 21. No Member may owe allegiance to a foreign state, be an undischarged bankrupt or of unsound mind, hold public office (subject to exceptions Parliament sets), be under a death sentence or a prison sentence over six months, hold an election-related office, or be disqualified under section 62(2). Members may not take part in party politics while serving; earlier political activity is no bar."
+ },
+ "s80": {
+  "short": "Ntlo ya Dikgosi Members must take the oath of allegiance before sitting",
+  "summary": "Every Member of the Ntlo ya Dikgosi must take and sign the oath of allegiance before the Ntlo ya Dikgosi before taking their seat."
+ },
+ "s81": {
+  "short": "Creates the Secretary to the Ntlo ya Dikgosi as a public office",
+  "summary": "There is a Secretary to the Ntlo ya Dikgosi, whose office is an office in the public service."
+ },
+ "s82": {
+  "short": "Sets when a Ntlo ya Dikgosi Member's seat ends; Members may return",
+  "summary": "A Member leaves the Ntlo ya Dikgosi at the first of: five years after taking the oath under section 80; ceasing to perform Kgosi functions (for those designated or selected as such); ceasing to qualify under section 79; taking part in party politics; or dissolution of Parliament. Members may be reselected, redesignated or reappointed."
+ },
+ "s83": {
+  "short": "Ntlo ya Dikgosi makes its own procedural rules with the President's approval",
+  "summary": "Subject to the Constitution and the President's approval, the Ntlo ya Dikgosi may make rules on its own procedure, including on its Chairman's appointment or election and tenure, when and where it meets, how its views are recorded and conveyed to a Minister, the Assembly or others, and the orderly conduct of its proceedings. Paragraph (e) is blank in the current text."
+ },
+ "s84": {
+  "short": "Ntlo ya Dikgosi may act despite vacancies or unentitled participants",
+  "summary": "Vacancies among its Members, including unfilled seats when it is first constituted or reconstituted, do not stop the Ntlo ya Dikgosi from doing business. Its proceedings stay valid even if someone not entitled to do so sat, voted or took part."
+ },
+ "s85": {
+  "short": "unchanged",
+  "summary": "The Ntlo ya Dikgosi considers Bills referred to it under section 88(2) and may send resolutions on them to the National Assembly, where the Clerk must lay them. The Minister responsible for such a Bill, and any Minister seeking its opinion, may attend (or send a representative) and take part, but not vote. It may also discuss any executive or legislative matter in the interests of the tribes it represents and make representations to the President or send messages to the Assembly."
+ },
+ "s86": {
+  "short": "Parliament may make laws for peace, order and good government",
+  "summary": "Subject to the Constitution, Parliament has power to make laws for the peace, order and good government of Botswana."
+ },
+ "s87": {
+  "short": "Sets how Bills become law, including presidential assent and publication",
+  "summary": "Subject to section 89(4), laws are made by Bills passed by the National Assembly (after reference to the Ntlo ya Dikgosi where section 88(2) requires) and assented to by the President. If assent is withheld and the Assembly resolves within six months to present the Bill again, the President must assent within 21 days unless he or she dissolves Parliament first. Laws take effect only once published in the Gazette."
+ },
+ "s88": {
+  "short": "Limits money Bills and requires referral of certain Bills to Ntlo ya Dikgosi",
+  "summary": "Without the President's recommendation, the Assembly may not proceed on Bills or motions that impose or raise taxes or charges on public funds, authorise payments from public funds, or settle or write off debts owed to the Government. A Bill that would alter the Constitution or affect Dikgosi, customary courts, customary law, or tribal organisation or property may proceed only after a copy is referred to the Ntlo ya Dikgosi and 30 days have passed."
+ },
+ "s89": {
+  "short": "Sets the procedure and majorities for amending the Constitution",
+  "summary": "Parliament may alter the Constitution, but the Bill must be published in the Gazette at least 30 days before introduction. For provisions listed in subsection (3), including Chapter II, the final vote must come at least three months after the previous one and win two-thirds of all Members. For those in subsection (3)(b), including sections 63 to 66, 86 to 89 and Chapter VI, a referendum majority is also required."
+ },
+ "s90": {
+  "short": "Sets where and when Parliament meets and election timing after dissolution",
+  "summary": "The President appoints the place and start of each session of Parliament. Parliament must meet at least once a year, with no more than six months between the last sitting of one session and the first of the next. After a dissolution, a general election must be held within 60 days and a session must begin within 30 days of that election."
+ },
+ "s91": {
+  "short": "unchanged",
+  "summary": "The President may prorogue Parliament at any time and, subject to the Constitution, dissolve it. Unless dissolved sooner, Parliament lasts five years from the Assembly's first sitting after a dissolution. In wartime Parliament may extend this by up to 12 months at a time, but by no more than five years altogether. If war or emergency makes it necessary between dissolution and the election, the President may recall the dissolved Parliament until the day before the election."
+ },
+ "s92": {
+  "short": "A no-confidence vote dissolves Parliament unless the President acts first",
+  "summary": "If the National Assembly passes a resolution of no confidence in the Government, supported by a majority of all Members entitled to vote, Parliament stands dissolved on the fourth day afterwards, unless the President resigns or dissolves Parliament before then."
+ },
+ "s93": {
+  "short": "President may summon the Assembly; the Assembly sets its sitting days",
+  "summary": "The President may summon a meeting of the National Assembly at any time. Subject to the Constitution, once a session has begun the Assembly appoints the times and days of its sittings."
+ },
+ "s94": {
+  "short": "Two-thirds of the Assembly excludes the person presiding",
+  "summary": "Wherever the Constitution refers to the votes of two-thirds of the Members of the Assembly, the person presiding is not counted."
+ },
+ "s95": {
+  "short": "Establishes the High Court, its jurisdiction, judges and supervisory powers",
+  "summary": "The High Court has unlimited original jurisdiction in civil and criminal cases and is a superior court of record. Its judges are the Chief Justice and the number of other judges Parliament sets; a judge's office cannot be abolished while someone holds it. It sits where the Chief Justice appoints and supervises subordinate courts and courts martial. The Chief Justice makes rules for that supervisory work and may appoint a Rules of Court Advisory Committee."
+ },
+ "s96": {
+  "short": "Sets how High Court judges and acting judges are appointed and qualified",
+  "summary": "The President appoints the Chief Justice, and appoints other judges on the advice of the Judicial Service Commission. A judge must have been a judge of a qualifying court, qualified as an advocate or attorney for ten years, qualified and teaching law at a recognised university for ten years, or Chief Magistrate for five years. The section also provides for acting Chief Justices and acting judges, who may be over 70."
+ },
+ "s97": {
+  "short": "High Court judges retire at 70 and are removed only after a tribunal",
+  "summary": "High Court judges retire at 70 (or another age set by Parliament) but may be allowed to finish cases already begun. A judge may be removed only for inability or misbehaviour, after a tribunal of a Chairman and at least two others holding or having held high judicial office advises removal; the President must then remove the judge, and may suspend the judge meanwhile."
+ },
+ "s98": {
+  "short": "High Court judges must take the oath of office before acting",
+  "summary": "A judge of the High Court may not take up the duties of office before taking and signing the oath for the due performance of that office that Parliament prescribes."
+ },
+ "s99": {
+  "short": "Establishes the Court of Appeal and lists its judges",
+  "summary": "The Court of Appeal has the jurisdiction given by the Constitution or other law and is a superior court of record. Its judges are the President of the Court of Appeal, any Justices of Appeal Parliament provides for, and the Chief Justice and other High Court judges. Parliament may make the Chief Justice President of the Court of Appeal ex officio."
+ },
+ "s100": {
+  "short": "Sets how Court of Appeal judges and acting judges are appointed and qualified",
+  "summary": "The President appoints the President of the Court of Appeal (unless the Chief Justice holds it ex officio) and appoints Justices of Appeal on the Judicial Service Commission's advice. A judge must have been a judge of a qualifying court, qualified as an advocate or attorney for ten years, or qualified and teaching law at a recognised university for ten years. Acting appointments are provided for and may go to people over 70."
+ },
+ "s101": {
+  "short": "Court of Appeal judges retire at 70 and are removed only after a tribunal",
+  "summary": "Court of Appeal judges retire at 70 (or another age set by Parliament) but may be allowed to finish cases begun, and a President of the Court or Justice of Appeal may be appointed for a fixed three-year term regardless of age. Removal is only for inability or misbehaviour, after a tribunal of a Chairman and at least two others with high judicial office advises it; suspension meanwhile is allowed."
+ },
+ "s102": {
+  "short": "Court of Appeal judges must take a prescribed oath before starting work",
+  "summary": "A judge of the Court of Appeal may not begin the duties of the office until he or she has taken and subscribed the oath for carrying out the office that Parliament prescribes."
+ },
+ "s103": {
+  "short": "unchanged",
+  "summary": "The Judicial Service Commission has six members: the Chief Justice (Chairman), the President of the Court of Appeal, the Attorney-General, the Chairman of the Public Service Commission, a Law Society nominee and a non-lawyer appointed by the President. The last two serve two-year terms, may be re-nominated or re-appointed for another two-year term, and may be removed only for inability or gross misbehaviour. It is not under anyone's direction and decides by majority of members present, the Chairman having a casting vote."
+ },
+ "s104": {
+  "short": "President appoints, disciplines and removes judicial officers on Judicial Service Commission advice",
+  "summary": "The President, acting on the advice of the Judicial Service Commission, appoints, disciplines and removes the Registrar of the Court of Appeal and High Court, all magistrates, and other court offices prescribed by Act of Parliament. Courts martial are not covered."
+ },
+ "s105": {
+  "short": "Subordinate courts may, or on request must, refer constitutional questions to the High Court",
+  "summary": "When a subordinate court faces a question of interpreting the Constitution that it considers a substantial question of law, it may refer the question to the High Court, and must do so if any party asks. The High Court decides the question and the lower court then disposes of the case in line with that decision, subject to any appeal."
+ },
+ "s106": {
+  "short": "Right of appeal to the Court of Appeal on constitutional interpretation decisions",
+  "summary": "Any High Court decision involving interpretation of the Constitution can be appealed as of right to the Court of Appeal, except a decision under section 69(1). No appeal lies where the High Court dismissed an application as frivolous or vexatious."
+ },
+ "s107": {
+  "short": "Repealed",
+  "summary": "Repealed."
+ },
+ "s108": {
+  "short": "President may set qualifications for public offices he or she creates",
+  "summary": "Subject to the Constitution and any Act of Parliament, the President has the power to specify the qualifications and disqualifications for holding the public offices he or she constitutes."
+ },
+ "s109": {
+  "short": "Sets up the Public Service Commission: membership, terms, removal and independence",
+  "summary": "The President appoints a Chairman and two to four other members. Members of the National Assembly, public officers and anyone actively in politics within the previous two years (as defined by section 64(4)(b)) are ineligible. Members serve three years and can be removed by the President only for inability or misbehaviour, following a tribunal's recommendation. Decisions need a majority of all members; during their term and for three years after, members cannot be appointed to other public office except as ambassador or similar."
+ },
+ "s110": {
+  "short": "Act of Parliament decides who appoints, disciplines and removes public officers",
+  "summary": "Subject to sections 111, 113 and 114, the power to appoint, discipline and remove public officers lies with whoever an Act of Parliament prescribes. It does not apply to Court of Appeal or High Court judges or to offices under sections 104 or 112. Before appointing a holder of an office filled on Judicial Service Commission advice, that authority must consult the Commission."
+ },
+ "s111": {
+  "short": "unchanged",
+  "summary": "A public officer (other than police or prison staff) removed or punished under section 110 may appeal to the Public Service Commission, whose decision is final unless it dismisses the appeal or allows it only in part. The officer may then appeal to the President, who either dismisses it or sends it to a tribunal whose Chairman holds or has held high judicial office or is qualified to be a High Court judge; the President must follow the tribunal's advice."
+ },
+ "s112": {
+  "short": "President appoints and removes ambassadors, top civil servants, Attorney-General, DPP, police chief",
+  "summary": "Subject to sections 113 and 114, the President appoints, disciplines and removes ambassadors and high commissioners, the Secretary to the Cabinet, the Attorney-General, the Director of Public Prosecutions, Permanent Secretaries, the Commissioner of Police and other superscale offices prescribed by Act of Parliament (except offices the Constitution provides for specifically or those under section 104)."
+ },
+ "s113": {
+  "short": "DPP serves a renewable five-year term to age 60; removal only via tribunal",
+  "summary": "The Director of Public Prosecutions holds office for a renewable 5-year term or until age 60, whichever comes first. Removal is only for inability, misbehaviour or incompetence, and only after a tribunal of at least three serving or former senior judges, appointed by the President, advises it; the President must then remove the person. The President may suspend the Director while the tribunal acts."
+ },
+ "s114": {
+  "short": "Auditor-General retires at 60; National Assembly may remove after a tribunal",
+  "summary": "The Auditor-General leaves office at age 60 or another age Parliament prescribes. Removal is only for inability or misbehaviour: the National Assembly appoints a tribunal of at least three serving or former senior judges, considers its report and may remove the Auditor-General by resolution. The Assembly may suspend the Auditor-General while the matter is with the tribunal."
+ },
+ "s115": {
+  "short": "unchanged",
+  "summary": "Pension benefits granted before the Constitution are governed by the law in force when granted; others by the law in force just before the Constitution (for service begun earlier) or when the service began (for later service), or in each case by any later law no less favourable to the person. A law the person opted for counts as more favourable. Benefits are a charge on the Consolidated Fund unless duly paid from a dedicated pension fund. Bechuanaland Protectorate service counts."
+ },
+ "s116": {
+  "short": "Pensions can be refused, cut or reduced only with the appropriate Commission's agreement",
+  "summary": "Where an official has discretion over pensions, benefits must be granted and not withheld, reduced or suspended unless the appropriate Commission agrees; unfixed amounts default to the maximum. For judges, the Auditor-General or the Director of Prosecutions, misbehaviour can justify this only if they were removed for it. The appropriate Commission is the Judicial Service Commission for officers under its disciplinary control, otherwise the Public Service Commission."
+ },
+ "s117": {
+  "short": "All government revenue goes into one Consolidated Fund, with stated exceptions",
+  "summary": "All revenue and other money raised or received for the Government of Botswana must be paid into one Consolidated Fund, except money that a law directs into a special-purpose fund or allows the receiving government department to keep to meet its own expenses."
+ },
+ "s118": {
+  "short": "Limits on taking money out of the Consolidated Fund and other public funds",
+  "summary": "Money may leave the Consolidated Fund only to meet expenditure charged on it by the Constitution or an Act, or when authorised by an Appropriation Act, a supplementary estimate approved by the National Assembly, or a law under section 120, and only in the manner Parliament prescribes. Other public funds need authorisation by or under a law. Bank deposits, trustee-type investments and advances allowed by Parliament do not count as withdrawals."
+ },
+ "s119": {
+  "short": "unchanged",
+  "summary": "The finance Minister must lay revenue and expenditure estimates before the National Assembly no later than 30 days after each financial year begins. Expenditure not already charged on the Consolidated Fund goes into an Appropriation Bill. Overspending or unbudgeted needs require a supplementary estimate and a supplementary Appropriation Bill or approving motion; for spending approved by motion, a supplementary Appropriation Bill must be introduced by the end of the following financial year."
+ },
+ "s120": {
+  "short": "Lets Parliament allow pre-budget spending by the President for up to four months",
+  "summary": "Parliament may provide that, if the year's Appropriation Act is not in force when the financial year begins, the President may authorise withdrawals from the Consolidated Fund to keep government services running, until four months into the year or until the Act comes into force, whichever is earlier."
+ },
+ "s121": {
+  "short": "Parliament may create a Contingencies Fund for urgent, unforeseen spending",
+  "summary": "Parliament may establish a Contingencies Fund and allow the President to advance money from it when satisfied there is an urgent, unforeseen need with no other provision. Each advance must be followed as soon as possible by a supplementary estimate laid before the National Assembly to replace the amount."
+ },
+ "s122": {
+  "short": "Pay of judges, commissioners and certain officers is protected from reduction",
+  "summary": "Judges of the Court of Appeal and High Court, members of the Public Service, Judicial Service and Delimitation Commissions, the Auditor-General, the Director of Public Prosecutions and the Attorney-General receive salaries and allowances set by Parliament and charged on the Consolidated Fund. Their salary and terms of office (other than allowances) cannot be changed to their disadvantage after appointment; terms they opted for are treated as more advantageous."
+ },
+ "s123": {
+  "short": "Botswana's public debt charges are a charge on the Consolidated Fund",
+  "summary": "All debt charges Botswana is liable for are charged on the Consolidated Fund. These include interest, sinking fund charges, repayment or amortisation of debt, and costs of raising loans secured on the revenues or Consolidated Fund of Botswana or the former Bechuanaland Protectorate, and of servicing and redeeming that debt."
+ },
+ "s124": {
+  "short": "Establishes the independent Auditor-General to audit and report on public accounts",
+  "summary": "The Auditor-General holds a public office and audits and reports on the public accounts of Botswana and of all government officers, courts and authorities, with access to all related records. Parliament may assign the audit of a statutory corporation to someone else. Reports go to the finance Minister, who must lay them before the National Assembly. The Auditor-General is not subject to anyone's direction or control."
+ },
+ "s125": {
+  "short": "How office holders resign, to whom, and when resignation takes effect",
+  "summary": "A person holding an office created by the Constitution resigns in writing to whoever appointed or elected them. The President resigns to the Chief Justice, the Speaker and Deputy Speaker to the National Assembly, Elected and Specially Elected Members to the Speaker, and Members of the Ntlo ya Dikgosi to its Chairman. The resignation takes effect on the date stated, or otherwise when the letter is received."
+ },
+ "s126": {
+  "short": "Allows re-appointment to an office and appointment while the holder is on leave",
+  "summary": "A person who has left a constitutional office may, if qualified, be appointed or elected to it again. An appointment can be made to an office whose holder is on leave pending leaving it; while both hold the office, the person appointed last is treated as the sole holder for exercising its functions."
+ },
+ "s127": {
+  "short": "Defines key terms and rules for reading the Constitution",
+  "summary": "Defines terms such as Assembly, Botswana, financial year (12 months ending 31 March unless Parliament says otherwise), high judicial office, public office, public officer and subordinate court. It sets reading rules, for example that acting office holders are included, that appointment powers include acting and promotion appointments, and that independence clauses do not stop courts reviewing whether functions were lawfully performed. The Interpretation Act, 1889 applies."
+ },
+ "sch-first": {
+  "short": "Procedure for electing the Specially Elected Members of the National Assembly",
+  "summary": "The Speaker runs the election under rules the Assembly makes. The President nominates six candidates at a general election (one at a by-election), and each Elected Member may nominate the same number. Elected Members vote by secret ballot for six (or one), with no more than one vote per candidate. Those with most votes are elected; a tie that would exceed the seats available triggers a further election."
+ },
+ "sch-second": {
+  "short": "Lists the 20 regions of six districts used to select Ntlo ya Dikgosi members",
+  "summary": "Divides districts into 20 regions: Central (Bobirwa, Boteti, Mahalapye, Serowe, Tonota, Tswapong, Tutume), Ghanzi (Ghanzi East, Ghanzi West), Kgalagadi (North, South), Kweneng (Letlhakeng, Molepolole, Thamaga), North West (Maun, Ngami, Okavango) and Southern (Kanye, Moshupa, Ngwaketse West)."
+ }
+}

@@ -37,6 +37,27 @@ theorem s103_integrity_today : p_s103.says 20261211 402 law!"a person of integri
 /-- But e-Laws introduced a stray ">" in s 103: a publisher slip, recorded not corrected. -/
 theorem s103_stray_gt_today : p_s103.says 20261211 728 law!"term of office for two years:>" = true := by decide +kernel
 
+/-- The s 96(6) proviso points to s 88 (introduction of Bills) for judges' retirement age, which s 97 sets. Already so in 2019 ... -/
+theorem s96_age_points_to_s88_2019 : p_s96.says 20190526 3249 law!"such other age as may be prescribed for the purposes of section 88 of this Constitution" = true := by decide +kernel
+
+/-- ... and still so today. -/
+theorem s96_age_points_to_s88_today : p_s96.says 20261211 3253 law!"such other age as may be prescribed for the purposes of section 88 of this Constitution" = true := by decide +kernel
+
+/-- s 116(3) names a "Director of Prosecutions"; the office created by s 51A is the Director of Public Prosecutions. -/
+theorem s116_director_of_prosecutions : p_s116.says 20261211 1052 law!"Auditor-General or Director of Prosecutions has" = true := by decide +kernel
+
+/-- s 34(1) counts the ten years from "the commencement of this Act": words carried over from the amending Act. -/
+theorem s34_this_act : p_s34.says 20261211 165 law!"first assumption of office of President after the commencement of this Act" = true := by decide +kernel
+
+/-- In 2019 s 8(3) read "any Law applicable to the taking of possession of minerals" ... -/
+theorem s8_law_30_of_1969_absent_2019 : (p_s8.asAt 20190526).map (·.contains law!"any Law (30 of 1969) applicable") = some false := by decide +kernel
+
+/-- ... and e-Laws has since spliced the citation "(30 of 1969)" into the sentence. -/
+theorem s8_law_30_of_1969_today : p_s8.says 20261211 1717 law!"any Law (30 of 1969) applicable" = true := by decide +kernel
+
+/-- s 69(3)(b) does not parse: two phrases run together. -/
+theorem s69_garbled_3b : p_s69.says 20261211 723 law!"(b) the circumstances and manner in which the conditions upon which any such application may be made" = true := by decide +kernel
+
 /-- Backs `twoThirds` in BwLean.Amendment. -/
 theorem s89_two_thirds : p_s89.says 20261211 1104 law!"supported by the votes of not less than two-thirds of all the Members of the Assembly" = true := by decide +kernel
 
