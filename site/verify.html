@@ -14,9 +14,9 @@ lake build
 bash tools/audit.sh</pre>
 <h2>What each part checks</h2>
 <table class="thms">
-<tr><td>LawCore/Text.lean</td><td>Text stored as a number. Proves that cutting, quoting and splicing on numbers do exactly what they say on the bytes (<code>splice_bytes</code>, <code>has_sound</code>).</td></tr>
-<tr><td>LawCore/History.lean</td><td>Dated edits and the "as at" view. Proves, for example, that after the last edit a provision reads as it does today (<code>asAt_settled</code>).</td></tr>
-<tr><td>LawCore/Majority.lean</td><td>"Not less than two-thirds" as exact integer arithmetic. Proves the computed threshold is the least that suffices (<code>needed_met</code>, <code>needed_least</code>).</td></tr>
+<tr><td>law-lean-core: LawLean/Text, Bytes</td><td>Text stored as a number. Proves that quoting and splicing on numbers do exactly what they say on the bytes (<code>has_digits</code>, <code>splice_digits</code>). Shared with South Africa's rsa-lean.</td></tr>
+<tr><td>law-lean-core: LawLean/Versioned, Mutation</td><td>Dated edits and the "as at" view. Proves, for example, that after the last edit a provision reads as it does today (<code>asAt_settled</code>), and counts spoiled histories (<code>killed</code>).</td></tr>
+<tr><td>law-lean-core: LawLean/Majority</td><td>"Not less than two-thirds" and "more than half" as exact integer arithmetic. Proves the computed threshold is the least that suffices, for any house size (<code>needed_met</code>, <code>needed_least</code>).</td></tr>
 <tr><td>BwLean/Text/*.lean</td><td>The 122 provisions: the 2019 text, the edits and today's text, generated from the official sources by <code>tools/gen_text.py</code>.</td></tr>
 <tr><td>BwLean/Constitution.lean</td><td>All edits replay; all cross-references resolve; all 1,250 mutants are rejected.</td></tr>
 <tr><td>BwLean/Cites.lean</td><td>Dated quotations. Each number used by a rule model is found in the text on the right day.</td></tr>

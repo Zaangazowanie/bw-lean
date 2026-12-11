@@ -24,22 +24,27 @@ for p in cons:
     p.update(tier=x['tier'], tierInclusive=x['tierInclusive'], derogable=x['derogable'])
     p['slug'] = p['id'].replace('sch-', 'schedule-')
 
-# ---- theorems from the sources ---------------------------------------------------------------
+# ---- theorems from the sources (this repo, and the shared core as fetched by Lake) --------------
+CORE = os.path.join(ROOT, '.lake/packages/LawLean')
+CORE_REV = next(p['rev'] for p in json.load(open(os.path.join(ROOT, 'lake-manifest.json')))['packages'] if p['name'] == 'LawLean')
+CORE_REPO = 'https://github.com/Zaangazowanie/law-lean-core'
 THMS = []
-for dirpath, _, fs in os.walk(ROOT):
-    if '.lake' in dirpath or 'site' in dirpath:
+for dirpath, _, fs in list(os.walk(ROOT)) + list(os.walk(os.path.join(CORE, 'LawLean'))):
+    in_core = dirpath.startswith(CORE)
+    if not in_core and ('.lake' in dirpath or 'site' in dirpath):
         continue
     for f in fs:
         if not f.endswith('.lean') or f in ('Audit.lean', 'Export.lean'):
             continue
-        path = os.path.join(dirpath, f); rel = os.path.relpath(path, ROOT)
+        path = os.path.join(dirpath, f); rel = os.path.relpath(path, CORE if in_core else ROOT)
         src = open(path, encoding='utf-8').read()
         # A statement ends at ':=' or at the first equation-compiler line ('| 0, ...').
         for m in re.finditer(r'(?:/--((?:(?!-/).)*?)-/\s*)?^theorem (\S+)(.*?)(?::=|\n\s*\|)', src, re.S | re.M):
             line = src[:m.start(2)].count('\n') + 1
             stmt = ' '.join(m.group(3).split())
             THMS.append({'name': m.group(2), 'doc': ' '.join((m.group(1) or '').split()), 'stmt': stmt,
-                         'file': rel, 'line': line, 'module': rel[:-5].replace('/', '.')})
+                         'file': rel, 'line': line, 'module': rel[:-5].replace('/', '.'),
+                         'url': f'{CORE_REPO}/blob/{CORE_REV}/{rel}#L{line}' if in_core else f'{REPO}/blob/{COMMIT}/{rel}#L{line}'})
 THMS.sort(key=lambda t: (t['module'], t['line']))
 assert len(THMS) == stats['theorems'], (len(THMS), stats['theorems'])
 WHOLE = ['all_replay', 'refs_resolve_today', 'refs_resolve_2019', 'mutants_all_killed', 'keys_unique', 'matches_index']
@@ -154,7 +159,7 @@ def build():
                        for r in p['refs'] for c in cons if c['id'] == r)
         backrefs = ''.join(f'<a class="pill" href="{c["slug"]}.html">{"s " + c["num"] if not c["id"].startswith("sch") else c["num"]}</a>'
                            for c in cons if p['id'] in c['refs'])
-        thm_html = ''.join(f'<div class="thm"><a href="{REPO}/blob/{COMMIT}/{t["file"]}#L{t["line"]}">{E(t["name"])}</a><p>{doc_html(t["doc"][:280])}</p></div>' for t in ts)
+        thm_html = ''.join(f'<div class="thm"><a href="{t["url"]}">{E(t["name"])}</a><p>{doc_html(t["doc"][:280])}</p></div>' for t in ts)
         notes = ''.join(f'<li>{E(n)}</li>' for n in p['notes'])
         tierwarn = ''
         if p['tier'] != p['tierInclusive']:
@@ -210,8 +215,10 @@ Marks: <span class="tier-referendum">ref</span> needs a referendum and two-third
     rows, mod = '', None
     for t in THMS:
         if t['module'] != mod:
-            mod = t['module']; rows += f'<tr><td colspan="2"><h3 style="margin:18px 0 0">{E(mod)}</h3></td></tr>'
-        rows += f'<tr><td><a href="{REPO}/blob/{COMMIT}/{t["file"]}#L{t["line"]}">{E(t["name"])}</a></td><td>{doc_html(t["doc"]) or "<span class=notes>" + E(t["stmt"][:200]) + "</span>"}</td></tr>'
+            mod = t['module']
+            where = ' <span class="notes">(shared core, <a href="' + CORE_REPO + '">law-lean-core</a>)</span>' if mod.startswith('LawLean') else ''
+            rows += f'<tr><td colspan="2"><h3 style="margin:18px 0 0">{E(mod)}{where}</h3></td></tr>'
+        rows += f'<tr><td><a href="{t["url"]}">{E(t["name"])}</a></td><td>{doc_html(t["doc"]) or "<span class=notes>" + E(t["stmt"][:200]) + "</span>"}</td></tr>'
     body = f'''<h1 class="rise">{st["theorems"]} statements, all checked</h1>
 <p class="lede rise d1">Every statement below is a Lean theorem. If any were false, or any proof had a gap, the build would fail and this page would not have been published.
 Proofs use only Lean's three standard axioms: no <code>sorry</code>, no <code>native_decide</code> (checked by <code>tools/audit.sh</code> on every build).</p>

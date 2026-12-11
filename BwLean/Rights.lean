@@ -1,4 +1,4 @@
-import LawCore
+import LawLean
 import BwLean.Index
 /-!
 # Sections 16 and 17: derogation and emergencies
@@ -14,7 +14,7 @@ limits how long a declaration of emergency lasts unless the Assembly approves it
 -/
 
 namespace BwLean
-open LawCore
+open LawLean
 
 /-- The state of the country, for s 16(1). -/
 structure Situation where
@@ -103,7 +103,7 @@ theorem unapproved_lapses_sitting (t : Nat) (ht : 7 ≤ t) : unapprovedInForce t
   simp only [unapprovedInForce, window, Nat.blt_eq] at h; simp at h; omega
 
 /-- Approval needs more than half of all the voting members, not just of those present. -/
-def approved (votes votingMembers : Nat) : Bool := half.exceeded votes votingMembers
+def approved (votes votingMembers : Nat) : Bool := Threshold.majority.met votingMembers votes
 
 theorem approval_threshold_68 : approved 35 68 = true ∧ approved 34 68 = false := by decide
 

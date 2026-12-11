@@ -1,10 +1,10 @@
-import LawCore
+import LawLean
 /-!
 # Composition: the National Assembly (s 58) and Ntlo ya Dikgosi (ss 77–78, Second Schedule)
 -/
 
 namespace BwLean
-open LawCore
+open LawLean
 
 /-- s 58 (as amended by Act 29 of 2022): the President, 61 Elected and six Specially Elected Members,
 and the Speaker if elected from outside the Assembly. -/
@@ -19,13 +19,13 @@ def twoThirdsBase (speakerFromOutside : Bool) : Nat := assemblySize speakerFromO
 elected from outside the Assembly, but **45** when the Speaker is one of the Members. Without s 94
 it would be 46 either way. -/
 theorem two_thirds_threshold :
-    twoThirds.needed (twoThirdsBase true) = 46 ∧ twoThirds.needed (twoThirdsBase false) = 45 ∧
-    twoThirds.needed (assemblySize false) = 46 := by decide
+    Threshold.twoThirds.needed (twoThirdsBase true) = 46 ∧ Threshold.twoThirds.needed (twoThirdsBase false) = 45 ∧
+    Threshold.twoThirds.needed (assemblySize false) = 46 := by decide
 
 /-- The Constitution (Amendment) Bill 2024 was reported (BOPA, 4 Sept 2024) to have received 37
 votes at its final reading: short of two-thirds on any count of the House. -/
-theorem bill_2024_short : twoThirds.met 37 (twoThirdsBase false) = false ∧
-    twoThirds.met 37 (twoThirdsBase true) = false := by decide
+theorem bill_2024_short : Threshold.twoThirds.met (twoThirdsBase false) 37 = false ∧
+    Threshold.twoThirds.met (twoThirdsBase true) 37 = false := by decide
 
 /-! ## Ntlo ya Dikgosi
 
