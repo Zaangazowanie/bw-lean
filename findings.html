@@ -1,0 +1,85 @@
+<!doctype html><html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Findings · bw-lean</title><meta name="description" content="The Constitution of Botswana (Molaotheo wa Botswana) as a formal model in Lean 4: every section, every dated change, checked.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%236da9d2'/%3E%3Crect y='6' width='16' height='4' fill='%23111'/%3E%3Crect y='5' width='16' height='1' fill='%23fff'/%3E%3Crect y='10' width='16' height='1' fill='%23fff'/%3E%3C/svg%3E">
+<script>(function(){try{var t=localStorage.getItem('bwlean-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}document.addEventListener('DOMContentLoaded',function(){var b=document.getElementById('theme');if(!b)return;b.onclick=function(){var r=document.documentElement,n=r.dataset.theme==='light'?'dark':'light';r.dataset.theme=n;try{localStorage.setItem('bwlean-theme',n);}catch(e){}document.dispatchEvent(new Event('themechange'));};});})();</script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600;700&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css?v=a613eb4eb8"></head><body data-today="">
+<header class="top"><a class="brand" href="./">bw-lean<span>Molaotheo wa Botswana</span></a>
+<nav class="main"><a href="constitution/">Constitution</a><a href="findings.html" aria-current=page>Findings</a><a href="theorems.html">Theorems</a><a href="verify.html">Verify</a><a href="search.html" class="iconbtn" aria-label="Search"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></a><button class="iconbtn" id="theme" type="button" aria-label="Switch light or dark"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button></nav></header>
+<main><div class="page"><h1>Findings<span class="tn">What formalising the text turned up</span></h1>
+<p class="lede">Each finding below rests on a Lean theorem. Lean establishes what the text says. What a court would make of it is a question for lawyers, and nothing here is legal advice.</p>
+
+<div class="finding" id="entrenched"><p class="kind">open question</p><h3>Are ss 51A and 65A entrenched?</h3>
+<p>Section 89(3) entrenches "sections 47 to 51 inclusive" and "63 to 66 inclusive". Both lists were written in 1966. Section 65A (the Independent Electoral Commission) was inserted in 1997, and s 51A (the Director of Public Prosecutions) in 2005.</p>
+<p>On a literal reading neither is in its list, so an ordinary Act could change them. If lettered sections count as falling inside the range, 51A needs two-thirds of all Members and 65A also needs a referendum.</p>
+<p>Lean proves the two readings disagree on <b>exactly these two sections</b> and nowhere else: <code>readings_differ_exactly</code>. Every count on this site uses the literal reading and states the other.</p><p class="fsecs"><span>Sections</span> <a href="constitution/s51A.html">s 51A</a> <a href="constitution/s65A.html">s 65A</a> <a href="constitution/s89.html">s 89</a> · <a href="./#entrenched">show on the picture</a></p></div>
+
+<div class="finding" id="s35-duties"><p class="kind">drafting tension</p><h3>Section 35 sets two duties for one event</h3>
+<p>Act 16 of 1997 rewrote s 35(1): when the President dies, resigns or leaves office, the Vice-President "shall assume office as President". But s 35(4) was left in place. It says that "if the office of President becomes vacant, the National Assembly shall … meet on the seventh day … and shall elect a person to the office".</p>
+<p>Read literally, both duties arise. <code>s35_both_duties</code> shows this, and the two quotations are checked as <code>s35_vp_assumes</code> and <code>s35_assembly_elects</code>. One way to reconcile them is that the Vice-President's assumption means the office never "becomes vacant". The text does not say so.</p><p class="fsecs"><span>Sections</span> <a href="constitution/s35.html">s 35</a> · <a href="./#s35-duties">show on the picture</a></p></div>
+
+<div class="finding" id="two-thirds"><p class="kind">arithmetic</p><h3>The two-thirds threshold is 45 or 46 votes, depending on the Speaker</h3>
+<p>The Assembly has the President, 61 Elected Members and 6 Specially Elected Members (s 58), plus the Speaker if elected from outside. Section 94 says two-thirds of the Members is counted "excluding the person presiding".</p>
+<p>So a constitutional amendment needs <b>46</b> votes when the Speaker comes from outside the Assembly and <b>45</b> when the Speaker is a Member (<code>two_thirds_threshold</code>). The 2024 Constitution (Amendment) Bill was reported to have had 37 votes, which is short on either count (<code>bill_2024_short</code>).</p><p class="fsecs"><span>Sections</span> <a href="constitution/s94.html">s 94</a> <a href="constitution/s58.html">s 58</a> <a href="constitution/s89.html">s 89</a> · <a href="./#two-thirds">show on the picture</a></p></div>
+
+<div class="finding" id="bill-of-rights"><p class="kind">structure</p><h3>The Bill of Rights needs two-thirds but no referendum</h3>
+<p>All 17 sections of Chapter II need two votes three months apart and two-thirds of all Members, but <b>none</b> needs a referendum (<code>bill_of_rights_two_thirds_no_referendum</code>).</p>
+<p>The referendum tier is narrower. It covers Parliament's existence and composition, the electoral machinery, the legislative process, s 89 itself and the whole judicature (<code>s89_entrenches_itself</code>, <code>judicature_referendum</code>).</p>
+<p>The rules on Ntlo ya Dikgosi split. Composition (ss 77–79) and functions (s 85) need two-thirds. Its tenure, procedure and vacancy rules (ss 80–84) can be changed by an ordinary Act (<code>ntlo_tiers</code>). The rule that sends Bills to it (s 88) is in the referendum tier.</p><p class="fsecs"><span>Sections</span> <a href="constitution/s3.html">s 3</a> <a href="constitution/s4.html">s 4</a> <a href="constitution/s5.html">s 5</a> <a href="constitution/s6.html">s 6</a> <a href="constitution/s7.html">s 7</a> <a href="constitution/s8.html">s 8</a> <a href="constitution/s9.html">s 9</a> <a href="constitution/s10.html">s 10</a> <a href="constitution/s11.html">s 11</a> <a href="constitution/s12.html">s 12</a> <a href="constitution/s13.html">s 13</a> <a href="constitution/s14.html">s 14</a> <a href="constitution/s15.html">s 15</a> <a href="constitution/s16.html">s 16</a> <a href="constitution/s17.html">s 17</a> <a href="constitution/s18.html">s 18</a> <a href="constitution/s19.html">s 19</a> <a href="constitution/s77.html">s 77</a> <a href="constitution/s78.html">s 78</a> <a href="constitution/s79.html">s 79</a> <a href="constitution/s80.html">s 80</a> <a href="constitution/s81.html">s 81</a> <a href="constitution/s82.html">s 82</a> <a href="constitution/s83.html">s 83</a> <a href="constitution/s84.html">s 84</a> <a href="constitution/s85.html">s 85</a> <a href="constitution/s88.html">s 88</a> <a href="constitution/s89.html">s 89</a> · <a href="./#bill-of-rights">show on the picture</a></p></div>
+
+<div class="finding" id="emergency"><p class="kind">structure</p><h3>Emergency powers reach only two rights</h3>
+<p>Section 16 lets a law depart from the Bill of Rights in war or a declared emergency, but only from s 5 (personal liberty) and s 15 (discrimination). The other 15 sections of Chapter II cannot be suspended under it (<code>only_5_and_15</code>, <code>fifteen_never_derogable</code>). These include life, freedom from inhuman treatment, protection of the law and freedom of expression.</p>
+<p>A declaration of emergency lapses within 7 days if Parliament is sitting, or 21 days if not, unless approved by a majority of <i>all</i> voting members (<code>unapproved_lapses</code>).</p><p class="fsecs"><span>Sections</span> <a href="constitution/s5.html">s 5</a> <a href="constitution/s15.html">s 15</a> <a href="constitution/s16.html">s 16</a> <a href="constitution/s17.html">s 17</a> · <a href="./#emergency">show on the picture</a></p></div>
+
+<div class="finding" id="uncited-acts"><p class="kind">source quality</p><h3>The consolidation's amendment notes have gaps</h3>
+<p>The e-Laws page lists 19 amending Acts. Eight of them are never cited against any section, so a reader cannot tell from the page which sections those Acts changed (<code>uncited_exactly</code>):</p>
+<ul>
+<li>Act 24 of 1973, which replaced s 35;</li>
+<li>Act 12 of 2002, which raised the Elected Members from 40 to 57;</li>
+<li>Act 28 of 1978, which is not on e-Laws at all.</li>
+</ul><p class="fsecs"><span>Sections</span> <a href="constitution/s34.html">s 34</a> <a href="constitution/s58.html">s 58</a> · <a href="./#uncited-acts">show on the picture</a></p></div>
+
+<div class="finding" id="publisher-slips"><p class="kind">source quality</p><h3>Publisher slips, recorded and not corrected</h3>
+<ul>
+<li>Section 103 on e-Laws reads "term of office for two years:&gt;" with a stray character (<code>s103_stray_gt_today</code>). The 2019 text had "intergrity" in the same section, which e-Laws has since corrected (<code>s103_intergrity_2019</code>).</li>
+<li>Section 68(5) prints "subsection 1(d)" where Act 1 of 2021 reads "subsection (1) (d)" (<code>s68_5_prints_1d</code>).</li>
+<li>The e-Laws page has stray markup before s 85's heading, which our parser handles.</li>
+<li>Between 2019 and 2026 the publisher changed the text in 245 places without any Act: dashes, quotation marks, "-ize" to "-ise", added Cap. numbers. Lean holds each change as a dated "publisher revision", separate from the 5 changes made by Acts of Parliament (<code>edit_count</code>).</li>
+</ul><p class="fsecs"><span>Sections</span> <a href="constitution/s103.html">s 103</a> <a href="constitution/s68.html">s 68</a> <a href="constitution/s85.html">s 85</a> · <a href="./#publisher-slips">show on the picture</a></p></div>
+
+<div class="finding" id="text-slips"><p class="kind">source quality</p><h3>Slips in the official text itself</h3>
+<p>Writing each section into Lean means reading every word. These slips are in the text as published, and Lean holds each one as a dated quotation:</p>
+<ul>
+<li>Section 96(6) lets acting High Court judges be appointed beyond the retirement age "prescribed for the purposes of <b>section 88</b>". Section 88 is about introducing Bills; the judges' retirement age is in s 97. The 2019 text read the same (<code>s96_age_points_to_s88_2019</code>, <code>s96_age_points_to_s88_today</code>).</li>
+<li>Section 116(3) names the "Director of Prosecutions". The office in s 51A is the Director of <i>Public</i> Prosecutions (<code>s116_director_of_prosecutions</code>).</li>
+<li>Section 34(1) counts the President's ten years from "the commencement of this Act", words carried over from the amending Act (<code>s34_this_act</code>).</li>
+<li>Section 8(3) gained the citation "(30 of 1969)" mid-sentence in the e-Laws revision. The 2019 text did not have it (<code>s8_law_30_of_1969_absent_2019</code>, <code>s8_law_30_of_1969_today</code>).</li>
+<li>Section 69(3)(b) reads "the circumstances and manner in which the conditions upon which any such application may be made", which does not parse (<code>s69_garbled_3b</code>).</li>
+<li>Sections 14(3)(c), 74(2) and 83(e) are printed as "…" with no note saying they were repealed.</li>
+</ul><p class="fsecs"><span>Sections</span> <a href="constitution/s96.html">s 96</a> <a href="constitution/s116.html">s 116</a> <a href="constitution/s34.html">s 34</a> <a href="constitution/s8.html">s 8</a> <a href="constitution/s69.html">s 69</a> <a href="constitution/s14.html">s 14</a> <a href="constitution/s74.html">s 74</a> <a href="constitution/s83.html">s 83</a> · <a href="./#text-slips">show on the picture</a></p></div>
+
+<div class="finding" id="concourt-bill"><p class="kind">current events</p><h3>The Constitutional Court Bill needs a referendum</h3>
+<p>The Constitution (Amendment) Bill No. 14 of 2025 would create a Constitutional Court. It passed its final Assembly vote on 30 March 2026. It alters Chapter VI, so whatever the vote, it cannot go for assent until a majority of electors voting approve it (<code>concourt_bill_needs_referendum</code>). As at 11 December 2026 no referendum writ had been published.</p><p class="fsecs"><span>Sections</span> <a href="constitution/s95.html">s 95</a> <a href="constitution/s96.html">s 96</a> <a href="constitution/s97.html">s 97</a> <a href="constitution/s98.html">s 98</a> <a href="constitution/s99.html">s 99</a> <a href="constitution/s100.html">s 100</a> <a href="constitution/s101.html">s 101</a> <a href="constitution/s102.html">s 102</a> <a href="constitution/s103.html">s 103</a> <a href="constitution/s104.html">s 104</a> <a href="constitution/s105.html">s 105</a> <a href="constitution/s106.html">s 106</a> · <a href="./#concourt-bill">show on the picture</a></p></div>
+
+<div class="finding" id="ntlo-size"><p class="kind">verified</p><h3>The rules on Ntlo ya Dikgosi's size are consistent</h3>
+<p>Section 77 requires 33 to 35 Members. Section 78(5) lets Ghanzi and Kgalagadi each choose one area Member or two regional Members. The Second Schedule lists 20 regions.</p>
+<p>Lean checks every combination of those choices. The house is always 33, 34 or 35, area Members always 10 to 12, and regional Members never more than 20 (<code>ntlo_within_33_35</code>, <code>ntlo_sizes</code>).</p><p class="fsecs"><span>Sections</span> <a href="constitution/s77.html">s 77</a> <a href="constitution/s78.html">s 78</a> <a href="constitution/schedule-second.html">Second Schedule</a> · <a href="./#ntlo-size">show on the picture</a></p></div>
+
+<div class="finding" id="renumbered"><p class="kind">history</p><h3>The sections were renumbered between 1973 and 1983</h3>
+<p>The amending Acts of 1969–73 use different section numbers from today.</p>
+<ul>
+<li>Act 24 of 1973 replaces "section 59" with the composition of the Assembly, which is s 58 today.</li>
+<li>It also replaces "section 35" with the President's tenure, which is s 34 today.</li>
+<li>Act 43 of 1969 rewrites "section 33(3)", today's s 32(3), and "section 37(1)", today's s 36(1).</li>
+<li>Act 25 of 1970 replaces sections 111, 112 and 114, which are today's ss 110, 111 and 112.</li>
+</ul>
+<p>From Act 1 of 1983 onwards, the Acts use today's numbers. The only amending Act between those dates is Act 28 of 1978, which commenced on 1 March 1980 and whose text is not on e-Laws. The timeline on the <a href="./">front page</a> places each early change in today's text by matching the words the Act inserted, not by its section number. Changes that could not be placed that way are listed against the Act "as then numbered".</p><p class="fsecs"><span>Sections</span> <a href="constitution/s58.html">s 58</a> <a href="constitution/s34.html">s 34</a> <a href="constitution/s32.html">s 32</a> <a href="constitution/s36.html">s 36</a> <a href="constitution/s110.html">s 110</a> <a href="constitution/s111.html">s 111</a> <a href="constitution/s112.html">s 112</a> · <a href="./#renumbered">show on the picture</a></p></div>
+
+<h2>Not covered yet</h2>
+<ul>
+<li><b>History before 26 May 2019.</b> The 19 amending Acts from 1969 are in hand as PDFs from e-Laws, but replaying them back to the 1966 text is the next stage. Acts 22 of 1987 and 28 of 1978 are not online.</li>
+<li><b>Most rules are not yet programs.</b> Only ss 16, 17, 34, 35, 58, 77, 78, 88, 89, 91 and 94 are modelled so far.</li>
+<li><b>No lawyer has reviewed this work.</b></li>
+</ul>
+</div></main>
+<footer>A formal model of the text, not legal advice; the Government Gazette is authoritative. Text from Botswana e-Laws (Attorney General's Chambers, retrieved 11 Dec 2026) and botswanalaws.com (26 May 2019, via the Internet Archive); official texts are outside copyright (Cap. 68:02, s 6(2)(b)).
+Code MIT, <a href="https://github.com/Zaangazowanie/bw-lean">source on GitHub</a>. Built on <a href="https://github.com/Zaangazowanie/law-lean-core">law-lean-core</a>, shared with <a href="https://rsalean.michaelponcana.com">rsa-lean</a> (South Africa). The idea of holding a constitution's words in Lean comes from <a href="https://github.com/Kuberwastaken/leanvidhan">Leanvidhan</a> (India).</footer>
+</body></html>

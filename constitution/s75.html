@@ -1,0 +1,38 @@
+<!doctype html><html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Section 75: Unqualified persons sitting or voting · Constitution of Botswana in Lean</title><meta name="description" content="The Constitution of Botswana (Molaotheo wa Botswana) as a formal model in Lean 4: every section, every dated change, checked.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%236da9d2'/%3E%3Crect y='6' width='16' height='4' fill='%23111'/%3E%3Crect y='5' width='16' height='1' fill='%23fff'/%3E%3Crect y='10' width='16' height='1' fill='%23fff'/%3E%3C/svg%3E">
+<script>(function(){try{var t=localStorage.getItem('bwlean-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}document.addEventListener('DOMContentLoaded',function(){var b=document.getElementById('theme');if(!b)return;b.onclick=function(){var r=document.documentElement,n=r.dataset.theme==='light'?'dark':'light';r.dataset.theme=n;try{localStorage.setItem('bwlean-theme',n);}catch(e){}document.dispatchEvent(new Event('themechange'));};});})();</script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600;700&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet"><link rel="stylesheet" href="../style.css?v=a613eb4eb8"></head><body data-today="">
+<header class="top"><a class="brand" href="../">bw-lean<span>Molaotheo wa Botswana</span></a>
+<nav class="main"><a href="../constitution/" aria-current=page>Constitution</a><a href="../findings.html">Findings</a><a href="../theorems.html">Theorems</a><a href="../verify.html">Verify</a><a href="../search.html" class="iconbtn" aria-label="Search"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></a><button class="iconbtn" id="theme" type="button" aria-label="Switch light or dark"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button></nav></header>
+<main><div class="page"><div class="crumbs"><a href="./">Constitution</a> · Chapter V · Parliament</div>
+<div class="secgrid"><article>
+<div class="sechead"><div class="num">Section 75</div><h1>Unqualified persons sitting or voting</h1></div>
+<p class="summary">A person who sits or votes in the National Assembly knowing, or having reasonable grounds to know, they are not entitled to do so is liable to a penalty of up to P50 (or another sum set by Parliament) for each day. The Attorney-General recovers it by action in the High Court.</p><p class="notes sumnote">Our summary, which leaves out detail. Lean checks the text below, not this summary.</p>
+<div class="asat"><label>Text as at <input type="date" id="asat" min="2019-05-26" max="2026-12-11" value="2026-12-11"></label>
+<button type="button" data-d="2019-05-26">26 May 2019</button><button type="button" id="today">today</button>
+<label><input type="checkbox" id="marks"> mark changes</label><span class="msg" id="asatmsg"></span></div>
+<div class="law" id="law"><p>Any person who sits or votes in the National Assembly knowing or having reasonable grounds for knowing that he or she is not entitled to do so shall be liable to a penalty not exceeding P50 or such other sum as may be prescribed by Parliament for each day on which he or she so sits or votes in the Assembly, which shall be recoverable by action in the High Court at the suit of the Attorney-General.</p></div>
+<script type="application/json" id="hist">{"base": "Any person who sits or votes in the National Assembly knowing or having reasonable grounds for knowing that he or she is not entitled to do so shall be liable to a penalty not exceeding P50 or such other sum as may be prescribed by Parliament for each day on which he or she so sits or votes in the Assembly, which shall be recoverable by action in the High Court at the suit of the Attorney-General.", "today": "Any person who sits or votes in the National Assembly knowing or having reasonable grounds for knowing that he or she is not entitled to do so shall be liable to a penalty not exceeding P50 or such other sum as may be prescribed by Parliament for each day on which he or she so sits or votes in the Assembly, which shall be recoverable by action in the High Court at the suit of the Attorney-General.", "since": 20190526, "edits": []}</script>
+<h3>In Lean</h3>
+<pre class="lean">-- BwLean/Text/Ch05.lean, line 315
+def p_s75 : Provision  -- 0 dated edits, 0 references
+
+-- checked for this section, among all 122 (BwLean/Constitution.lean):
+theorem all_replay        : constitution.all Provision.ok = true
+theorem refs_resolve_today : allRefsResolve constitution 20261211 = true</pre>
+<p class="notes"><a href="https://github.com/Zaangazowanie/bw-lean/blob/33d1548ae4c69080abfa924e7daa21f9de595af3/BwLean/Text/Ch05.lean#L315">Read the definition on GitHub</a></p>
+<div class="prevnext"><a href="s74.html">← s 74 Voting in Assembly</a><a href="s76.html">s 76 Regulation of procedure in Assembly →</a></div>
+</article>
+<aside class="side">
+<p class="checked">Checked by Lean: the 2019 text plus 0 dated edits gives today's text, and every reference resolves.</p>
+<h4>To change this section</h4><p>Ordinary Act</p><p class="notes">Can be changed by an ordinary Act of Parliament (s 89(1)), after 30 days in the Gazette and referral to Ntlo ya Dikgosi (s 88(2)).</p>
+
+
+<h4>Changed by</h4><ul class="edits"><li><span class="sw" style="background:var(--e2002)"></span> <a href="../#2005-10-01">Act 9 of 2005, part 1</a> <span class="notes">1 October 2005</span></li></ul>
+<h4>Every change since 2019, replayed by Lean</h4><p class='notes'>None.</p>
+
+
+</aside></div><script src="../asat.js?v=a613eb4eb8"></script></div></main>
+<footer>A formal model of the text, not legal advice; the Government Gazette is authoritative. Text from Botswana e-Laws (Attorney General's Chambers, retrieved 11 Dec 2026) and botswanalaws.com (26 May 2019, via the Internet Archive); official texts are outside copyright (Cap. 68:02, s 6(2)(b)).
+Code MIT, <a href="https://github.com/Zaangazowanie/bw-lean">source on GitHub</a>. Built on <a href="https://github.com/Zaangazowanie/law-lean-core">law-lean-core</a>, shared with <a href="https://rsalean.michaelponcana.com">rsa-lean</a> (South Africa). The idea of holding a constitution's words in Lean comes from <a href="https://github.com/Kuberwastaken/leanvidhan">Leanvidhan</a> (India).</footer>
+</body></html>

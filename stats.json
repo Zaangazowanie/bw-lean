@@ -1,0 +1,17 @@
+{
+ "leanFiles": 28,
+ "leanLines": 3828,
+ "handWrittenLines": 1337,
+ "theorems": 118,
+ "provisions": 122,
+ "coreLines": 691,
+ "coreTheorems": 18,
+ "operativeSections": 118,
+ "edits": 250,
+ "editsByActs": 5,
+ "mutants": 1250,
+ "references": 112,
+ "textBytes": 177950,
+ "built": "11 Dec 2026 16:36 UTC",
+ "commit": "33d1548ae4c69080abfa924e7daa21f9de595af3"
+}

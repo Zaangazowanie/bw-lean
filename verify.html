@@ -1,0 +1,47 @@
+<!doctype html><html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Verify it yourself · bw-lean</title><meta name="description" content="The Constitution of Botswana (Molaotheo wa Botswana) as a formal model in Lean 4: every section, every dated change, checked.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%236da9d2'/%3E%3Crect y='6' width='16' height='4' fill='%23111'/%3E%3Crect y='5' width='16' height='1' fill='%23fff'/%3E%3Crect y='10' width='16' height='1' fill='%23fff'/%3E%3C/svg%3E">
+<script>(function(){try{var t=localStorage.getItem('bwlean-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}document.addEventListener('DOMContentLoaded',function(){var b=document.getElementById('theme');if(!b)return;b.onclick=function(){var r=document.documentElement,n=r.dataset.theme==='light'?'dark':'light';r.dataset.theme=n;try{localStorage.setItem('bwlean-theme',n);}catch(e){}document.dispatchEvent(new Event('themechange'));};});})();</script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600;700&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css?v=a613eb4eb8"></head><body data-today="">
+<header class="top"><a class="brand" href="./">bw-lean<span>Molaotheo wa Botswana</span></a>
+<nav class="main"><a href="constitution/">Constitution</a><a href="findings.html">Findings</a><a href="theorems.html">Theorems</a><a href="verify.html" aria-current=page>Verify</a><a href="search.html" class="iconbtn" aria-label="Search"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></a><button class="iconbtn" id="theme" type="button" aria-label="Switch light or dark"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button></nav></header>
+<main><div class="page"><h1>Verify it yourself<span class="tn">Don't trust this site: run the checker</span></h1>
+<p><a href="https://github.com/Zaangazowanie/bw-lean/actions/workflows/build.yml"><img src="https://github.com/Zaangazowanie/bw-lean/actions/workflows/build.yml/badge.svg" alt="Lean build status"></a></p>
+<p class="lede">Everything on this site is generated from a Lean project, and it is published only when Lean accepts every theorem. You can repeat the check:</p>
+<pre class="lean"># 1. Install Lean's version manager (no Mathlib needed)
+curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+
+# 2. Get the project
+git clone https://github.com/Zaangazowanie/bw-lean && cd bw-lean
+
+# 3. Check everything (a few minutes; Lean 4.36 is fetched automatically)
+lake build
+
+# 4. Confirm no proof cheats: only Lean's three standard axioms, no sorry, no native_decide
+bash tools/audit.sh</pre>
+<h2>What each part checks</h2>
+<table class="thms">
+<tr><td>law-lean-core: LawLean/Text, Bytes</td><td>Text stored as a number. Proves that quoting and splicing on numbers do exactly what they say on the bytes (<code>has_digits</code>, <code>splice_digits</code>). Shared with South Africa's rsa-lean.</td></tr>
+<tr><td>law-lean-core: LawLean/Versioned, Mutation</td><td>Dated edits and the "as at" view. Proves, for example, that after the last edit a provision reads as it does today (<code>asAt_settled</code>), and counts spoiled histories (<code>killed</code>).</td></tr>
+<tr><td>law-lean-core: LawLean/Majority</td><td>"Not less than two-thirds" and "more than half" as exact integer arithmetic. Proves the computed threshold is the least that suffices, for any house size (<code>needed_met</code>, <code>needed_least</code>).</td></tr>
+<tr><td>BwLean/Text/*.lean</td><td>The 122 provisions: the 2019 text, the edits and today's text, generated from the official sources by <code>tools/gen_text.py</code>.</td></tr>
+<tr><td>BwLean/Constitution.lean</td><td>All edits replay; all cross-references resolve; all 1,250 mutants are rejected.</td></tr>
+<tr><td>BwLean/Cites.lean</td><td>Dated quotations. Each number used by a rule model is found in the text on the right day.</td></tr>
+<tr><td>BwLean/Amendment, Rights, Executive, Parliament</td><td>Sections 89, 88, 94, 16, 17, 34, 35, 58, 77, 78 and 91 as programs, with theorems about them.</td></tr>
+</table>
+<h2>Sources</h2>
+<ul>
+<li><b>Today's text.</b> Botswana e-Laws, Attorney General's Chambers, <a href="https://elaws.gov.bw/constitution-of-botswana/constitution-of-botswana/">elaws.gov.bw</a>, retrieved 11 Dec 2026. Its amendment list ends with S.I. 93 of 2024. No Constitution amendment Act appears in the 2025 or 2026 Act lists.</li>
+<li><b>The 2019 text.</b> botswanalaws.com, the earlier site of the same consolidation, captured by the Internet Archive on <a href="https://web.archive.org/web/20190526221248/http://www.botswanalaws.com/principal-legislation/constitution-of-botswana">26 May 2019</a>.</li>
+<li><b>Amending Acts.</b> PDFs from the e-Laws Bulletin. Act 1 of 2021 (assent 2 Feb, commenced 5 Feb 2021) and Act 29 of 2022, commenced 5 Sep 2024 by S.I. 93 of 2024.</li>
+<li><b>Not reachable.</b>
+<ul>
+<li>BotswanaLII refuses automated access.</li>
+<li>The Parliament of Botswana's PDF sits behind an expired TLS certificate.</li>
+<li>e-Laws states its electronic texts are "not the official or authorised version". The Government Gazette is authoritative.</li>
+</ul></li>
+</ul>
+<p class="notes">This build: commit 33d1548ae4, 11 Dec 2026 16:36 UTC. Snapshots of both source pages are kept in the repository under <code>sources/</code>.</p>
+</div></main>
+<footer>A formal model of the text, not legal advice; the Government Gazette is authoritative. Text from Botswana e-Laws (Attorney General's Chambers, retrieved 11 Dec 2026) and botswanalaws.com (26 May 2019, via the Internet Archive); official texts are outside copyright (Cap. 68:02, s 6(2)(b)).
+Code MIT, <a href="https://github.com/Zaangazowanie/bw-lean">source on GitHub</a>. Built on <a href="https://github.com/Zaangazowanie/law-lean-core">law-lean-core</a>, shared with <a href="https://rsalean.michaelponcana.com">rsa-lean</a> (South Africa). The idea of holding a constitution's words in Lean comes from <a href="https://github.com/Kuberwastaken/leanvidhan">Leanvidhan</a> (India).</footer>
+</body></html>
