@@ -45,7 +45,7 @@ jobs:
         run: bash tools/audit.sh
       - name: Export facts computed by Lean
         run: |
-          lake env lean Export.lean > data/lean-export.json
+          lake env lean Export.lean > data/lean-export.json || { cat data/lean-export.json; exit 1; }
           python3 -c "import json; d=json.load(open('data/lean-export.json')); assert d['mutantsKilled']==d['mutants'], d['mutants']; print(d['mutantsKilled'], 'mutants killed')"
       - name: Build site
         run: |
