@@ -5,7 +5,7 @@ defaultTargets = ["BwLean"]
 [[require]]
 name = "LawLean"
 git = "https://github.com/Zaangazowanie/law-lean-core"
-rev = "1a61555ac2257e50077fa302f1f997cccbcd3db4"
+rev = "e78e7791e2b8628ad5d8245e091b58829215759e"
 
 [[lean_lib]]
 name = "BwLean"
