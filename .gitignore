@@ -1,3 +1,4 @@
 .lake/
 site/dist/
 site/data/
+__pycache__/
