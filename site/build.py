@@ -301,6 +301,21 @@ Proofs use only Lean's three standard axioms: no <code>sorry</code>, no <code>na
     shutil.copy(os.path.join(ROOT, 'site/home.js'), OUT)
     write('404.html', page('Not found · bw-lean', '<h1>Not found</h1><p><a href="/constitution/">Browse the Constitution</a> or <a href="/search.html">search</a>.</p>', rel='/'))
     write('stats.json', json.dumps({**st, 'built': built, 'commit': COMMIT}, indent=1))
-    print('built', len(os.listdir(os.path.join(OUT, 'constitution'))), 'section pages')
+    # ---- version every asset URL, so a cached old style.css or info.json can never meet a new page ----
+    import hashlib
+    ver = hashlib.sha1(b''.join(open(os.path.join(dp, f), 'rb').read() for dp, _, fs in sorted(os.walk(OUT)) for f in sorted(fs))).hexdigest()[:10]
+    subs = {'.html': [('style.css"', f'style.css?v={ver}"'), ('asat.js"', f'asat.js?v={ver}"'), ('search.js"', f'search.js?v={ver}"'), ('home.js"', f'home.js?v={ver}"')],
+            '.js': [("'data/viz.json'", f"'data/viz.json?v={ver}'"), ("'data/info.json'", f"'data/info.json?v={ver}'"), ("'search.json'", f"'search.json?v={ver}'")]}
+    for dp, _, fs in os.walk(OUT):
+        for f in fs:
+            ext = os.path.splitext(f)[1]
+            if ext not in subs: continue
+            p = os.path.join(dp, f); s = open(p, encoding='utf-8').read()
+            for a, b_ in subs[ext]: s = s.replace(a, b_)
+            open(p, 'w', encoding='utf-8').write(s)
+    idx = open(os.path.join(OUT, 'index.html'), encoding='utf-8').read()
+    assert f'style.css?v={ver}' in idx and f'home.js?v={ver}' in idx, 'asset versioning failed'
+    assert f'info.json?v={ver}' in open(os.path.join(OUT, 'home.js'), encoding='utf-8').read(), 'data versioning failed'
+    print('built', len(os.listdir(os.path.join(OUT, 'constitution'))), 'section pages, assets', ver)
 
 build()
