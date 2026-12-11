@@ -94,6 +94,14 @@ def slice (t : Text) (i n : Nat) : Text := ⟨n, t.code / 256 ^ i % 256 ^ n⟩
 def has (t : Text) (i : Nat) (w : Text) : Bool :=
   Nat.ble (i + w.len) t.len && Nat.beq (t.code / 256 ^ i % 256 ^ w.len) w.code
 
+/-- The first position at or after `i` where `w` occurs, looking at most `fuel` positions. -/
+def findFrom (t w : Text) : Nat → Nat → Option Nat
+  | 0, _ => none
+  | fuel + 1, i => if t.has i w then some i else findFrom t w fuel (i + 1)
+
+/-- Does `t` contain `w` anywhere? -/
+def contains (t w : Text) : Bool := (findFrom t w (t.len + 1) 0).isSome
+
 /-- Put `new` where `n` bytes stood at position `i`. -/
 def splice (t : Text) (i n : Nat) (new : Text) : Text :=
   ⟨i + (new.len + (t.len - (i + n))),

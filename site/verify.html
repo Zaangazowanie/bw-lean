@@ -1,0 +1,37 @@
+<h1 class="rise">Verify it yourself<span class="tn">Don't trust this site: run the checker</span></h1>
+<p><a href="{REPO}/actions/workflows/build.yml"><img src="{REPO}/actions/workflows/build.yml/badge.svg" alt="Lean build status"></a></p>
+<p class="lede">Everything on this site is generated from a Lean project, and it is published only when Lean accepts every theorem. You can repeat the check:</p>
+<pre class="lean"># 1. Install Lean's version manager (no Mathlib needed)
+curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+
+# 2. Get the project
+git clone {REPO} && cd bw-lean
+
+# 3. Check everything (a few minutes; Lean 4.36 is fetched automatically)
+lake build
+
+# 4. Confirm no proof cheats: only Lean's three standard axioms, no sorry, no native_decide
+bash tools/audit.sh</pre>
+<h2>What each part checks</h2>
+<table class="thms">
+<tr><td>LawCore/Text.lean</td><td>Text stored as a number. Proves that cutting, quoting and splicing on numbers do exactly what they say on the bytes (<code>splice_bytes</code>, <code>has_sound</code>).</td></tr>
+<tr><td>LawCore/History.lean</td><td>Dated edits and the "as at" view. Proves, for example, that after the last edit a provision reads as it does today (<code>asAt_settled</code>).</td></tr>
+<tr><td>LawCore/Majority.lean</td><td>"Not less than two-thirds" as exact integer arithmetic. Proves the computed threshold is the least that suffices (<code>needed_met</code>, <code>needed_least</code>).</td></tr>
+<tr><td>BwLean/Text/*.lean</td><td>The 122 provisions: the 2019 text, the edits and today's text, generated from the official sources by <code>tools/gen_text.py</code>.</td></tr>
+<tr><td>BwLean/Constitution.lean</td><td>All edits replay; all cross-references resolve; all 1,250 mutants are rejected.</td></tr>
+<tr><td>BwLean/Cites.lean</td><td>Dated quotations. Each number used by a rule model is found in the text on the right day.</td></tr>
+<tr><td>BwLean/Amendment, Rights, Executive, Parliament</td><td>Sections 89, 88, 94, 16, 17, 34, 35, 58, 77, 78 and 91 as programs, with theorems about them.</td></tr>
+</table>
+<h2>Sources</h2>
+<ul>
+<li><b>Today's text.</b> Botswana e-Laws, Attorney General's Chambers, <a href="https://elaws.gov.bw/constitution-of-botswana/constitution-of-botswana/">elaws.gov.bw</a>, retrieved 11 Dec 2026. Its amendment list ends with S.I. 93 of 2024. No Constitution amendment Act appears in the 2025 or 2026 Act lists.</li>
+<li><b>The 2019 text.</b> botswanalaws.com, the earlier site of the same consolidation, captured by the Internet Archive on <a href="https://web.archive.org/web/20190526221248/http://www.botswanalaws.com/principal-legislation/constitution-of-botswana">26 May 2019</a>.</li>
+<li><b>Amending Acts.</b> PDFs from the e-Laws Bulletin. Act 1 of 2021 (assent 2 Feb, commenced 5 Feb 2021) and Act 29 of 2022, commenced 5 Sep 2024 by S.I. 93 of 2024.</li>
+<li><b>Not reachable.</b>
+<ul>
+<li>BotswanaLII refuses automated access.</li>
+<li>The Parliament of Botswana's PDF sits behind an expired TLS certificate.</li>
+<li>e-Laws states its electronic texts are "not the official or authorised version". The Government Gazette is authoritative.</li>
+</ul></li>
+</ul>
+<p class="notes">This build: commit {COMMIT}, {BUILT}. Snapshots of both source pages are kept in the repository under <code>sources/</code>.</p>

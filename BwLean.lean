@@ -4,3 +4,7 @@ import BwLean.Amendment
 import BwLean.Rights
 import BwLean.Executive
 import BwLean.Parliament
+import BwLean.Text
+import BwLean.Constitution
+import BwLean.Cites
+import BwLean.Notes

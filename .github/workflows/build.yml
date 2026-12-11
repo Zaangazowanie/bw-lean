@@ -1,0 +1,66 @@
+name: build
+# Builds the Lean project, audits axioms, exports facts from Lean, builds the site, and on main
+# publishes the built site to the `site` branch. The VPS deploys only from that branch, so nothing
+# reaches bwlean.michaelponcana.com unless Lean accepted every theorem.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 4 * * 1"   # weekly: catch toolchain or runner drift
+permissions:
+  contents: write
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.elan/toolchains
+            .lake
+          key: lean-${{ hashFiles('lean-toolchain') }}-${{ hashFiles('**/*.lean', 'lakefile.toml') }}
+          restore-keys: lean-${{ hashFiles('lean-toolchain') }}-
+      - name: Regenerate Lean from sources and check nothing drifted
+        run: |
+          python3 tools/parse_elaws.py sources/elaws-2026-12-11.html data/elaws-today.json
+          python3 tools/parse_elaws.py sources/botswanalaws-2019-05-26.html data/botswanalaws-2019.json
+          python3 tools/gen_index.py data/elaws-today.json BwLean/Index.lean
+          python3 tools/gen_text.py
+          python3 tools/gen_cites.py
+          git diff --stat --exit-code -- BwLean data
+      - name: lake build (checks every theorem)
+        run: time lake build
+      - name: Audit (no sorry, no native_decide, standard axioms only)
+        run: bash tools/audit.sh
+      - name: Export facts computed by Lean
+        run: |
+          lake env lean Export.lean > data/lean-export.json
+          python3 -c "import json; d=json.load(open('data/lean-export.json')); assert d['mutantsKilled']==d['mutants'], d['mutants']; print(d['mutantsKilled'], 'mutants killed')"
+      - name: Build site
+        run: |
+          python3 tools/stats.py "$(python3 -c "import json; print(json.load(open('data/lean-export.json'))['mutants'])")"
+          python3 site/build.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: site
+          path: site/dist
+      - name: Publish to the site branch
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        run: |
+          cd site/dist
+          git init -q -b site
+          git config user.name "bw-lean CI"; git config user.email "actions@users.noreply.github.com"
+          git add -A
+          git commit -qm "site from ${GITHUB_SHA}: lake build and audit passed"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${GITHUB_REPOSITORY}.git" site

@@ -90,6 +90,9 @@ structure Provision where
   heading : String
   /-- Chapter or Part, e.g. "II". -/
   part : String
+  /-- The day the earliest text held here was in force (`adopted` is the text as at this day;
+  0 = commencement). Before `since`, this model does not know the words. -/
+  since : Day := 0
   adopted : Option Text
   edits : List Edit
   today : Option Text
@@ -130,6 +133,15 @@ theorem asAt_untouched {p : Provision} {d : Day} (hd : ∀ e ∈ p.edits, d < e.
   unfold asAt; rw [this]; rfl
 
 def inForce (p : Provision) (d : Day) : Bool := (p.asAt d).isSome
+
+/-- Is the text on day `d` known to this model? -/
+def known (p : Provision) (d : Day) : Bool := Nat.ble p.since d
+
+/-- On day `d` the provision contains the words `w` at byte `i`. -/
+def says (p : Provision) (d : Day) (i : Nat) (w : Text) : Bool :=
+  p.known d && match p.asAt d with
+    | some t => t.has i w
+    | none => false
 
 end Provision
 

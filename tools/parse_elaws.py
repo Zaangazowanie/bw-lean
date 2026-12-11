@@ -8,18 +8,23 @@ Output: JSON list of provisions {id, num, heading, chapter, chapterTitle, part, 
 """
 import html, json, re, sys
 
+LEAK = re.compile(r'\s*((?:\d+ of \d{4}|S\.I\. ?\d+[/,] ?\d{4})[^">]*?)\s*">\s*|\s*">\s*')
+
 def clean(fragment):
     t = re.sub(r'<br\s*/?>', ' ', fragment)
     t = re.sub(r'<[^>]+>', '', t)
     t = html.unescape(t).replace('\xa0', ' ')
+    # botswanalaws.com (2019) leaks the annotation tooltip into the text: '16 of 1997, s. 3. ">'.
+    t = LEAK.sub(' ', t)
     return re.sub(r'\s+', ' ', t).strip()
 
 def parse(src):
     s = open(src, encoding='utf-8').read()
-    start = s.find('<p class="Level-Centeredblue">CHAPTER I<br')
+    start = re.search(r'<p class="Level-Centeredblue">\s*CHAPTER I\s*<br', s).start()
     end = s.find('</article>', start)
     body = s[start:end if end > 0 else len(s)]
-    paras = re.findall(r'<p(?: class="([^"]*)")?>(.*?)</p>', body, flags=re.S)
+    # A paragraph ends at </p>, or at </td> (botswanalaws.com leaves the last table cell unclosed).
+    paras = re.findall(r'<p(?: class="([^"]*)")?>(.*?)(?:</p>|</td>)', body, flags=re.S)
     out, cur = [], None
     chapter = chapterTitle = part = partTitle = ''
     schedule = None
@@ -59,6 +64,10 @@ def parse(src):
                 continue
         if cur is None:
             continue
+        if txt.startswith('[*Editorial Note') or cur.get('inNote'):
+            cur['notes'].append(txt)
+            cur['inNote'] = not txt.endswith(']')
+            continue
         if cls == 'Annote' or re.fullmatch(r'\[[^\[\]]*\d{4}[^\[\]]*\]', txt):
             cur['notes'].append(txt.strip('[] '))
             continue
@@ -68,6 +77,7 @@ def parse(src):
         cur['lines'].append(txt)
     for p in out:
         p['text'] = '\n'.join(p.pop('lines'))
+        p.pop('inNote', None)
         # A repealed section printed as a bracketed note in place of its heading (s 107).
         if p['heading'].startswith('[') and not p['text']:
             p['notes'].append(p['heading'].strip('[] '))
