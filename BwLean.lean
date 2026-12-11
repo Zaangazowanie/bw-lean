@@ -1,4 +1,4 @@
-import LawCore
+import LawLean
 import BwLean.Index
 import BwLean.Amendment
 import BwLean.Rights

@@ -1,4 +1,4 @@
-import LawCore
+import LawLean
 import BwLean.Index
 /-!
 # Section 89: how the Constitution may be altered (and s 88(2))
@@ -22,7 +22,7 @@ target may say which provisions its change to s 127 applies to.
 -/
 
 namespace BwLean
-open LawCore
+open LawLean
 
 inductive Tier where
   | ordinary | twoThirds | referendum
@@ -50,7 +50,8 @@ inductive Reading where
   deriving Repr, DecidableEq
 
 def inRange (r : Reading) (lo hi : Nat) (k : Key) : Bool :=
-  Nat.ble lo k.n && Nat.ble k.n hi && (k.suf == 0 || r == .inclusive)
+  let (n, suf) := numOf k
+  Nat.ble lo n && Nat.ble n hi && (suf == 0 || r == .inclusive)
 
 /-- s 89(3)(a), apart from s 127. -/
 def listA (r : Reading) (k : Key) : Bool :=
@@ -105,7 +106,7 @@ def Bill.common (b : Bill) : Bool :=
   Nat.ble 30 b.gazettedDaysBefore && b.referredToNtlo && Nat.ble 30 b.daysAfterReferral
 
 /-- s 89(3)(i) and (ii): three months between votes, two-thirds of all Members at the final vote. -/
-def Bill.special (b : Bill) : Bool := Nat.ble 3 b.monthsBetweenVotes && twoThirds.met b.finalVotes b.members
+def Bill.special (b : Bill) : Bool := Nat.ble 3 b.monthsBetweenVotes && Threshold.twoThirds.met b.members b.finalVotes
 
 /-- s 89(4): approved by a majority of the electors voting. -/
 def Bill.refOk (b : Bill) : Bool :=
@@ -195,7 +196,7 @@ theorem valid_needs_ntlo (b : Bill) (r : Reading) (h : b.valid r = true) :
 /-- A Bill in either upper tier needs two-thirds of all Members at the final vote, three months
 after the previous one. -/
 theorem valid_needs_two_thirds (b : Bill) (r : Reading) (h : b.valid r = true) (ht : b.tier r ≠ .ordinary) :
-    twoThirds.met b.finalVotes b.members = true ∧ 3 ≤ b.monthsBetweenVotes := by
+    Threshold.twoThirds.met b.members b.finalVotes = true ∧ 3 ≤ b.monthsBetweenVotes := by
   have ho : b.tierOk r = true := ((Bool.and_eq_true _ _).mp h).2
   unfold Bill.tierOk at ho
   cases htr : b.tier r with
@@ -219,7 +220,7 @@ theorem valid_needs_referendum (b : Bill) (r : Reading) (h : b.valid r = true) (
 
 /-- The threshold on a House of 68 (69 less the presiding Speaker) is 46; on 67 it is 45.
 See `two_thirds_threshold` in `BwLean.Parliament`. -/
-theorem two_thirds_counts : twoThirds.needed 68 = 46 ∧ twoThirds.needed 67 = 45 := by decide
+theorem two_thirds_counts : Threshold.twoThirds.needed 68 = 46 ∧ Threshold.twoThirds.needed 67 = 45 := by decide
 
 /-- A worked example: a Bill amending s 12 (freedom of expression) with 46 of 68 votes, three months
 apart, gazetted 30 days ahead and referred to Ntlo ya Dikgosi, may be presented without a referendum;

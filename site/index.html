@@ -10,7 +10,7 @@ Where the text is ambiguous, we show the ambiguity and do not resolve it.</div>
   <div><b>{edits}</b><span>dated edits replayed byte for byte, 2019 → today</span></div>
   <div><b>{mutants}</b><span>spoiled histories, every one rejected</span></div>
   <div><b>{references}</b><span>cross-references, all resolving</span></div>
-  <div><b>{leanLines}</b><span>lines of Lean ({handWrittenLines} written by hand)</span></div>
+  <div><b>{leanLines}</b><span>lines of Lean, including {coreLines} in the shared core</span></div>
 </div>
 
 <div class="cols">
@@ -53,6 +53,6 @@ No Mathlib, so no large download. Code is MIT; source on <a href="{REPO}">GitHub
 <h2>Why Lean</h2>
 <p>In December 2026 Kuber Mehta formalised the Constitution of India in Lean (<a href="https://github.com/Kuberwastaken/leanvidhan">Leanvidhan</a>).
 bw-lean takes his central idea and implements it independently. A text is stored as one large number, so Lean's kernel can check every edit by exact arithmetic.
-The core (<code>LawCore</code>) is shared with <a href="https://rsalean.michaelponcana.com">rsa-lean</a>, the same project for South Africa, so each further
+The core (<a href="https://github.com/Zaangazowanie/law-lean-core">law-lean-core</a>) is shared with <a href="https://rsalean.michaelponcana.com">rsa-lean</a>, the same project for South Africa, so each further
 country or statute starts from a working, checked base.</p>
 <p class="notes">Last built {BUILT}.</p>

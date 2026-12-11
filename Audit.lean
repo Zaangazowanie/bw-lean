@@ -13,7 +13,7 @@ def auditRun : Elab.Command.CommandElabM Unit := do
   for (name, ci) in env.constants.toList do
     let some mod := env.getModuleIdxFor? name | continue
     let modName := env.header.moduleNames[mod.toNat]!
-    unless (`LawCore).isPrefixOf modName || (`BwLean).isPrefixOf modName do continue
+    unless (`LawLean).isPrefixOf modName || (`BwLean).isPrefixOf modName do continue
     unless ci matches .thmInfo _ do continue
     if name.isInternal then continue
     n := n + 1

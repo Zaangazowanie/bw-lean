@@ -14,7 +14,7 @@ Site: **https://bwlean.michaelponcana.com**
 ## Numbers
 See `data/stats.json` (regenerated on every build): 122 provisions, 250 dated edits replayed byte for
 byte, 1,250 mutant histories all rejected, 112 cross-references resolved, and every theorem in
-`BwLean/` and `LawCore/` checked with Lean's standard axioms only.
+`BwLean/` and the shared core checked with Lean's standard axioms only.
 
 ## Check it yourself
 ```bash
@@ -26,7 +26,7 @@ bash tools/audit.sh # no sorry, no native_decide, standard axioms only
 ## Layout
 | Path | What |
 |---|---|
-| `LawCore/` | Country-neutral core, shared with [rsa-lean](https://rsalean.michaelponcana.com). It covers text as a number (`Text`), dated edits and "as at" (`History`), and majorities (`Majority`). |
+| [law-lean-core](https://github.com/Zaangazowanie/law-lean-core) | The shared, country-neutral core (`LawLean`), used by this repo and [rsa-lean](https://rsalean.michaelponcana.com) and pinned by commit in `lakefile.toml`. It covers text as a number with byte-level proofs (`Text`, `Bytes`), dated replay and "as at" (`Versioned`), Acts and changes (`History`), references (`Code`), majorities and requirements (`Majority`), and mutation testing (`Mutation`). |
 | `BwLean/Text/` | The 122 provisions: the 2019 text, the dated edits and today's text. **Generated** by `tools/gen_text.py`. |
 | `BwLean/Constitution.lean` | Replay, cross-reference and mutation theorems over the whole Constitution. |
 | `BwLean/Amendment.lean` | s 89 tiers, s 88(2) referral to Ntlo ya Dikgosi, s 94. |

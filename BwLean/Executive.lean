@@ -1,4 +1,4 @@
-import LawCore
+import LawLean
 /-!
 # The President: tenure (s 34), vacancy and succession (ss 35, 36, 39)
 
@@ -7,7 +7,7 @@ Constitution gives exactly one answer in every case it covers, and what that per
 -/
 
 namespace BwLean
-open LawCore
+open LawLean
 
 /-- The facts that matter to ss 35 and 36. -/
 structure Facts where
@@ -101,7 +101,7 @@ def nominationValid (nominators : Nat) : Bool := Nat.ble 10 nominators
 
 /-- s 35(5)(c),(d): every Member except the Speaker votes, by secret ballot; more than half of those
 entitled to vote is needed (absentees count against). -/
-def elected (votes entitled : Nat) : Bool := half.exceeded votes entitled
+def elected (votes entitled : Nat) : Bool := Threshold.majority.met entitled votes
 
 /-- s 35(5)(f): three ballots, and at most two more if the Speaker thinks they are likely to succeed. -/
 def maxBallots (speakerExtends : Bool) : Nat := if speakerExtends then 5 else 3
@@ -115,7 +115,7 @@ theorem win_threshold : elected 35 68 = true ∧ elected 34 68 = false := by dec
 /-- A candidate with exactly half fails: a tie is not a win. -/
 theorem half_is_not_enough (n : Nat) : elected n (2 * n) = false := by
   apply Bool.eq_false_iff.mpr; intro h
-  simp only [elected, Fraction.exceeded, half, Nat.blt_eq] at h; omega
+  simp only [elected, Threshold.met, Threshold.majority, ↓reduceIte, Nat.blt_eq] at h; omega
 
 /-! ## Tenure, s 34(1) (Act 16 of 1997): an aggregate of 10 years -/
 

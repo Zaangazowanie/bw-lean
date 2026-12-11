@@ -1,4 +1,4 @@
-import LawCore
+import LawLean
 import BwLean.Index
 import BwLean.Text
 /-!
@@ -15,19 +15,19 @@ import BwLean.Text
 -/
 
 namespace BwLean
-open LawCore
+open LawLean
 
 theorem count : constitution.length = 122 := by decide +kernel
 
-theorem keys_unique : keysUnique (constitution.map (·.id)) = true := by decide +kernel
+theorem keys_unique : keysDistinct (constitution.map (·.key)) = true := by decide +kernel
 
-theorem matches_index : constitution.map (·.id) = ids := by decide +kernel
+theorem matches_index : constitution.map (·.key) = ids := by decide +kernel
 
-theorem all_replay : constitution.all Provision.ok = true := by decide +kernel
+theorem all_replay : constitution.all Versioned.ok = true := by decide +kernel
 
-theorem refs_resolve_today : allRefsResolve constitution 20261211 = true := by decide +kernel
+theorem refs_resolve_today : refsResolveOn constitution 20261211 = true := by decide +kernel
 
-theorem refs_resolve_2019 : allRefsResolve constitution 20190526 = true := by decide +kernel
+theorem refs_resolve_2019 : refsResolveOn constitution 20190526 = true := by decide +kernel
 
 /-- Every one of the 1250 spoiled histories (each of the 250 edits shifted by a byte, with a byte of
 its old or new words changed, lengthened, or dropped altogether) is rejected. -/

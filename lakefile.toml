@@ -1,8 +1,11 @@
 name = "BwLean"
 defaultTargets = ["BwLean"]
 
-[[lean_lib]]
-name = "LawCore"
+# The shared core with rsa-lean (South Africa): text as numbers, dated replay, majorities.
+[[require]]
+name = "LawLean"
+git = "https://github.com/Zaangazowanie/law-lean-core"
+rev = "e78e7791e2b8628ad5d8245e091b58829215759e"
 
 [[lean_lib]]
 name = "BwLean"

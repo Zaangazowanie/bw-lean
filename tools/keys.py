@@ -11,5 +11,5 @@ def key(pid):
     return int(m.group(1)), (ord(m.group(2)) - 64 if m.group(2) else 0)
 
 def lean_key(pid):
-    n, s = key(pid)
-    return f'⟨{n}, {s}⟩'
+    """The provision's key in LawLean: its short name packed into a Nat, `key!"s51A"`."""
+    return f'key!"{pid}"'
