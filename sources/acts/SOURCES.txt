@@ -1,0 +1,30 @@
+1969_Act30 https://elaws.gov.bw/PDF/Bulletin/1969Actpdf/DOC-0056.pdf
+1969_Act43 https://elaws.gov.bw/PDF/Bulletin/1969Actpdf/DOC-0033.pdf
+1970_Act25 https://elaws.gov.bw/PDF/Bulletin/1970ActPart%20Ipdf/DOC-0017.pdf
+1972_Act28 https://elaws.gov.bw/PDF/Bulletin/1972Actpdf/DOC-0025.pdf
+1973_Act24 https://elaws.gov.bw/PDF/Bulletin/1973Actpdf/DOC-0009.pdf
+1982_Act32 https://elaws.gov.bw/PDF/Bulletin/1982Actpdf/DOC-0013.pdf
+1983_Act1 https://elaws.gov.bw/PDF/Bulletin/1983Actpdf/DOC-0005.pdf
+1992_Act27 https://elaws.gov.bw/PDF/Bulletin/1992Actpdf/DOC-0006.pdf
+1997_Act16 https://elaws.gov.bw/PDF/Bulletin/DOC-0005.pdf
+1997_Act18 https://elaws.gov.bw/PDF/Bulletin/DOC-0006.pdf
+1999_Act1 https://elaws.gov.bw/PDF/Bulletin/1999Actpdf/DOC-0009.pdf
+2002_Act2 https://elaws.gov.bw/PDF/Bulletin/2002Actpdf/DOC-0003.pdf
+2002_Act12 https://elaws.gov.bw/PDF/Bulletin/2002Actpdf/DOC-0005.pdf
+2005_Act9 https://elaws.gov.bw/PDF/Bulletin/2005Actpdf/DOC-0002.pdf
+2005_Act14_consequential https://elaws.gov.bw/PDF/Bulletin/2005Actpdf/DOC-0013.pdf
+2005_SI51 https://elaws.gov.bw/PDF/Bulletin/2005Subsidiarypdf/DOC-0078.pdf
+2006_Act1_consequential2 https://elaws.gov.bw/PDF/Bulletin/2006Actpdf/DOC-0017.pdf
+2006_SI91 https://elaws.gov.bw/PDF/Bulletin/2006Subsidiarypdf/DOC-0079.pdf
+2016_Act5 https://elaws.gov.bw/PDF/Bulletin/2016actpdf/DOC-0004.pdf
+2016_SI115 https://elaws.gov.bw/PDF/Bulletin/2016subsidiarypdf/DOC-0084.pdf
+2018_SI57 https://elaws.gov.bw/PDF/Bulletin/2018subsidiarypdf/057.pdf
+2021_Act1 https://elaws.gov.bw/PDF/Bulletin/2021Actpdf/001.pdf
+2022_Act29 https://elaws.gov.bw/PDF/Bulletin/2022Actpdf/029.pdf
+2024_SI93 https://elaws.gov.bw/PDF/Bulletin/Botswana2024Pdfsi/093.pdf
+1987_Act16_Referendum https://elaws.gov.bw/PDF/Bulletin/1987Actpdf/DOC-0001.pdf
+
+Amending Acts and statutory instruments for the Constitution, downloaded from the Botswana e-Laws Bulletin
+(Attorney General's Chambers) on 11 Dec 2026. The .txt files are text extractions; the 1970s and 2002 PDFs are
+image scans, so their .txt files are OCR and contain errors. They are kept for the next stage: replaying the
+history back to 1966. Not online: Act 22 of 1987 and Act 28 of 1978.
