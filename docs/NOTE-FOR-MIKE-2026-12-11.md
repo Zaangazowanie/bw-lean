@@ -6,8 +6,8 @@ Repo (public, MIT): https://github.com/Zaangazowanie/bw-lean
 ## Numbers, counted the way Kuber counts them
 | | bw-lean | Leanvidhan (India), for scale |
 |---|---|---|
-| Lines of Lean | 3,533 (1,068 written by hand; the rest generated from the official text) | 16,261 |
-| Statements checked | 108 theorems | 415 |
+| Lines of Lean | 3,807 (including 691 in the core shared with South Africa; most of the rest generated from the official text) | 16,261 |
+| Statements checked | 111 theorems (93 for Botswana, 18 in the shared core) | 415 |
 | Errors found by mutation testing | 1,250 of 1,250 spoiled histories rejected (0 survive) | 2,955 of 2,974 |
 | Text covered | 122 provisions (ss 1–127, both Schedules), 250 dated edits since 26 May 2019, 112 cross-references | 106 amendments since 1949 |
 
@@ -33,4 +33,4 @@ Each statement is checked by Lean's kernel using only the standard axioms (audit
 5. **The full 1966 → 2019 history of the Constitution.**
 
 ## Running on its own
-GitHub builds and checks every change, and the site updates only if Lean accepts everything. A VPS watchdog sends Telegram alerts (flow "bwlean") if the build fails, the site goes stale or the certificate nears expiry. South Africa's rsa-lean has been sent the shared core (LawCore).
+GitHub builds and checks every change, and the site updates only if Lean accepts everything. A VPS watchdog sends Telegram alerts (flow "bwlean") if the build fails, the site goes stale or the certificate nears expiry. bw-lean and South Africa's rsa-lean now run on one shared core, law-lean-core (https://github.com/Zaangazowanie/law-lean-core), pinned to the same commit.
