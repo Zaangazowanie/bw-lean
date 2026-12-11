@@ -1,0 +1,8 @@
+name = "BwLean"
+defaultTargets = ["BwLean"]
+
+[[lean_lib]]
+name = "LawCore"
+
+[[lean_lib]]
+name = "BwLean"
