@@ -1,42 +1,61 @@
-<section class="stage">
-  <div class="stage-head">
-    <h1>The Constitution of Botswana, in Lean</h1>
-    <p class="sub">Every word of Molaotheo wa Botswana, and the Act that wrote it.</p>
-  </div>
-  <div class="viz">
-    <div class="canvas-wrap" id="cw">
-      <canvas id="text-canvas" aria-label="Every paragraph of the Constitution drawn as a line, coloured by the Act that wrote it"></canvas>
-      <div class="marks" id="marks"></div>
-      <div class="tip" id="tip" hidden></div>
-    </div>
-    <div class="dock">
-    <div class="timeline">
-      <svg id="tl" role="slider" tabindex="0" aria-label="Date" aria-valuemin="1966" aria-valuemax="2026"></svg>
-    </div>
-    <div class="transport">
-      <button class="play" id="play" type="button" aria-label="Play">
-        <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path id="play-icon" d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg>
-      </button>
-      <div class="when"><span class="date" id="date">11 December 2026</span><span class="count" id="count"></span></div>
-      <p class="caption" id="caption"></p>
-    </div>
-    <ul class="legend" id="legend"></ul>
-    </div>
-  </div>
-  <aside class="pane" id="pane" aria-live="polite"></aside>
-</section>
-<template id="intro">
-  <p class="kicker">Molaotheo wa Botswana</p>
-  <h2>A formal model of the text</h2>
-  <p>Each line in the picture is one paragraph of the Constitution as printed today, drawn to scale and coloured by the Act that wrote it.
-  Press play to watch sixty years of amendments arrive. Hover a line to see what the section does; click it to open the section. The numbered marks on the right are what formalising it found.</p>
-  <p>Lean, a proof checker, holds every word. It checks that the 2019 text plus each dated change gives today's text exactly, that every cross-reference lands, and {theorems} statements about how the Constitution can be changed, suspended and carried on.</p>
-  <dl class="facts">
-    <div><dt>{provisions}</dt><dd>provisions</dd></div>
-    <div><dt>{theorems}</dt><dd>statements checked</dd></div>
-    <div><dt>{edits}</dt><dd>changes replayed byte for byte since 2019</dd></div>
-    <div><dt>{mutants}</dt><dd>spoiled histories, all rejected</dd></div>
+<div class="home">
+<section class="hero">
+  <p class="eyebrow">Molaotheo wa Botswana</p>
+  <h1>The Constitution of Botswana, checked by a computer</h1>
+  <p class="lede">We wrote every section of the Constitution into <b>Lean</b>, a program that checks reasoning the way a calculator checks sums.
+  It confirms every word and every amendment since 2019, and proves facts about how the Constitution works.
+  Doing that turned up the questions below.</p>
+  <dl class="stats">
+    <div><dt>{provisions}</dt><dd>sections and schedules</dd></div>
+    <div><dt>{theorems}</dt><dd>facts proved by Lean</dd></div>
+    <div><dt>{edits}</dt><dd>changes to the wording since 2019, each checked</dd></div>
+    <div><dt id="nacts">–</dt><dd>amending Acts and orders since 1966</dd></div>
   </dl>
-  <p class="quiet">Colours before 2019 come from the amending Acts themselves, matched to today's wording; words they changed that we have not yet placed are listed against each Act. <a href="findings.html">What formalising it found</a> · <a href="verify.html">check it yourself</a>.</p>
-  <p class="quiet">Not legal advice. The Government Gazette is the authoritative text.</p>
-</template>
+</section>
+
+<section class="block" id="found">
+  <h2>What we found</h2>
+  <p class="intro">Each came from writing the text into Lean, and most rest on a fact Lean proved. Click one to read the detail and the sections involved.</p>
+  <div class="cards" id="cards"></div>
+  <h3 class="sub">More findings</h3>
+  <ul class="more" id="more"></ul>
+</section>
+
+<section class="block" id="map">
+  <h2>How hard is each section to change?</h2>
+  <p class="intro">Section 89 puts every section in one of three groups. Each square below is one section. Hover to see what it says; click to read it.</p>
+  <div class="maptools">
+    <div class="seg" role="group" aria-label="Colour the squares by">
+      <button type="button" data-mode="tier" aria-pressed="true">How hard to change</button>
+      <button type="button" data-mode="last" aria-pressed="false">Last changed by Parliament</button>
+    </div>
+    <ul class="key" id="key"></ul>
+  </div>
+  <div class="grid" id="grid"></div>
+  <div class="hov" id="hov" hidden></div>
+</section>
+
+<section class="block" id="history">
+  <h2>How it has changed since 1966</h2>
+  <p class="intro">Every amendment we know of, oldest first. Lean replays the changes since 2019 word for word; earlier ones are placed from the amending Acts themselves.</p>
+  <ol class="acts-list" id="acts"></ol>
+</section>
+
+<section class="block two">
+  <div>
+    <h2>Use it</h2>
+    <p><a href="constitution/">Read the Constitution</a> section by section. Each page shows the text on any date since 2019, a plain summary, what it takes to change it and the facts Lean proved about it. Or <a href="search.html">search every word</a>.</p>
+  </div>
+  <div>
+    <h2>Check it yourself</h2>
+    <p>Everything here is rebuilt and re-checked from the <a href="{REPO}">public source</a> on every change. <a href="verify.html">How to run the check on your own computer</a>. Code is MIT licensed.</p>
+  </div>
+</section>
+<p class="disclaimer">Not legal advice. Lean checks the text and the logic; it does not say what a court would decide. The Government Gazette is the authoritative text.</p>
+</div>
+
+<aside class="drawer" id="drawer" aria-hidden="true" tabindex="-1">
+  <button type="button" class="close" id="close" aria-label="Close">×</button>
+  <div class="dbody" id="dbody"></div>
+</aside>
+<div class="scrim" id="scrim" hidden></div>

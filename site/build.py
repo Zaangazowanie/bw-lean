@@ -262,12 +262,14 @@ Proofs use only Lean's three standard axioms: no <code>sorry</code>, no <code>na
         title = re.search(r'<h3>(.*?)</h3>', inner).group(1)
         body = re.sub(r'<p class="kind">.*?</p><h3>.*?</h3>\s*', '', inner, count=1, flags=re.S).strip()
         names = [n for n in dict.fromkeys(re.findall(r'<code>(\w+)</code>', inner)) if n in thm_names]
-        FINDINGS.append({'id': fid, 'kind': kind, 'title': re.sub('<[^>]+>', '', title), 'body': body, 'anchor': anchor, 'sections': secs,
+        hd = dict(re.findall(r'data-(big|q|plain)="([^"]*)"', m.group(0)[:m.group(0).index('>')]))
+        assert set(hd) == {'big', 'q', 'plain'}, fid
+        FINDINGS.append({'id': fid, 'big': html.unescape(hd['big']), 'q': html.unescape(hd['q']), 'plain': html.unescape(hd['plain']), 'kind': kind, 'title': re.sub('<[^>]+>', '', title), 'body': body, 'anchor': anchor, 'sections': secs,
                          'thms': [{'name': n, 'url': thm_names[n]['url']} for n in names]})
         links = ' '.join(f'<a href="constitution/{by_id[x]["slug"]}.html">{E(short_label(by_id[x]))}</a>' for x in secs)
         return (f'<div class="finding" id="{fid}">{inner}<p class="fsecs"><span>Sections</span> {links} · '
                 f'<a href="./#{fid}">show on the picture</a></p></div>')
-    fpage = re.sub(r'<div class="finding" id="([\w-]+)" data-anchor="([\w-]+)" data-sections="([^"]+)">(.*?)</div>(?=\s*(?:<div class="finding"|<h2>))',
+    fpage = re.sub(r'<div class="finding" id="([\w-]+)" data-anchor="([\w-]+)" data-sections="([^"]+)"[^>]*>(.*?)</div>(?=\s*(?:<div class="finding"|<h2>))',
                    add_links, fsrc, flags=re.S)
     assert len(FINDINGS) == fsrc.count('class="finding"'), 'a finding lost its data-anchor/data-sections'
     write('findings.html', page('Findings · bw-lean', fpage, cur='findings.html'))
@@ -292,11 +294,11 @@ Proofs use only Lean's three standard axioms: no <code>sorry</code>, no <code>na
     landing = open(os.path.join(ROOT, 'site/index.html'), encoding='utf-8').read()
     for k, v in st.items():
         landing = landing.replace('{' + k + '}', f'{v:,}' if isinstance(v, int) else str(v))
-    landing = landing.replace('{REPO}', REPO).replace('{BUILT}', built) + '<script src="viz.js"></script>'
+    landing = landing.replace('{REPO}', REPO).replace('{BUILT}', built) + '<script src="home.js"></script>'
     write('index.html', page('bw-lean · The Constitution of Botswana in Lean 4', landing, cur='', wide=True, today=TODAY))
     os.makedirs(os.path.join(OUT, 'data'), exist_ok=True)
     shutil.copy(os.path.join(ROOT, 'site/data/viz.json'), os.path.join(OUT, 'data/viz.json'))
-    shutil.copy(os.path.join(ROOT, 'site/viz.js'), OUT)
+    shutil.copy(os.path.join(ROOT, 'site/home.js'), OUT)
     write('404.html', page('Not found · bw-lean', '<h1>Not found</h1><p><a href="/constitution/">Browse the Constitution</a> or <a href="/search.html">search</a>.</p>', rel='/'))
     write('stats.json', json.dumps({**st, 'built': built, 'commit': COMMIT}, indent=1))
     print('built', len(os.listdir(os.path.join(OUT, 'constitution'))), 'section pages')
